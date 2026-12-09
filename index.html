@@ -17,6 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>&#10052;&#65039;</text></svg>">
 <script>
+try { if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion"); } catch (e) {}
   (() => {
     let stored = null;
     try { stored = localStorage.getItem("cd-theme"); } catch (e) {}
@@ -364,6 +365,83 @@ footer p { margin: 0 0 8px; max-width: 80ch; }
 .faq details p { margin: 0; padding: 0 20px 18px; color: var(--cp-text-muted); font-size: 15px; }
 .faq details p a { white-space: nowrap; }
 
+/* Scroll progress, back to top, section rail */
+.scrollbar { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; pointer-events: none; }
+.scrollbar i { display: block; height: 100%; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--cp-accent), var(--cp-link)); }
+.topnav { position: relative; }
+.topnav a { position: relative; transition: color .2s, background .2s; }
+.topnav a.active { color: var(--cp-text); font-weight: 600; }
+.topnav .ink { position: absolute; bottom: -12px; height: 2px; border-radius: 2px; background: var(--cp-accent); left: 0; width: 0; opacity: 0; transition: transform .35s cubic-bezier(.2,.8,.2,1), width .35s cubic-bezier(.2,.8,.2,1), opacity .2s; }
+.totop { position: fixed; right: 18px; bottom: 84px; z-index: 56; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--cp-border); background: var(--cp-panel-strong); color: var(--cp-text); box-shadow: var(--cp-shadow); cursor: pointer; display: grid; place-items: center; opacity: 0; transform: translateY(14px) scale(.9); pointer-events: none; transition: opacity .25s, transform .25s, background .2s; backdrop-filter: blur(6px); }
+.totop.show { opacity: 1; transform: none; pointer-events: auto; }
+.totop:hover { background: var(--cp-accent); color: var(--cp-accent-fg); border-color: var(--cp-accent); }
+.totop svg { grid-area: 1 / 1; }
+.totop .ring { width: 48px; height: 48px; transform: rotate(-90deg); }
+.totop .ring circle { fill: none; stroke-width: 2.5; }
+.totop .ring .track { stroke: var(--cp-border); }
+.totop .ring .prog { stroke: var(--cp-accent); stroke-linecap: round; }
+.totop:hover .ring .prog { stroke: var(--cp-accent-fg); }
+.totop .arrow { width: 18px; height: 18px; }
+@media (max-width: 560px) { .totop { bottom: 76px; right: 12px; } }
+.rail { position: fixed; left: 22px; top: 50%; transform: translateY(-50%); z-index: 40; display: none; }
+@media (min-width: 1500px) { .rail { display: block; } }
+.rail ol { list-style: none; margin: 0; padding: 0 0 0 14px; position: relative; }
+.rail ol::before { content: ""; position: absolute; left: 3px; top: 8px; bottom: 8px; width: 2px; background: var(--cp-border); border-radius: 2px; }
+.rail .fill { position: absolute; left: 3px; top: 8px; width: 2px; height: 0; background: var(--cp-accent); border-radius: 2px; transition: height .3s ease; }
+.rail li { position: relative; }
+.rail a { display: block; padding: 5px 0 5px 10px; font-size: 13px; color: var(--cp-text-soft); text-decoration: none; transition: color .2s, transform .2s; }
+.rail a::before { content: ""; position: absolute; left: -15px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--cp-bg); border: 2px solid var(--cp-border-strong); transition: background .2s, border-color .2s, transform .2s; }
+.rail a:hover { color: var(--cp-text); }
+.rail a.seen::before { border-color: var(--cp-accent); }
+.rail a.active { color: var(--cp-text); font-weight: 600; transform: translateX(2px); }
+.rail a.active::before { background: var(--cp-accent); border-color: var(--cp-accent); transform: scale(1.25); }
+
+/* Reveal on scroll */
+html.motion .rv { opacity: 0; transform: translateY(22px); transition: opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0ms); }
+html.motion .rv.in { opacity: 1; transform: none; }
+html.motion .hero > div > * { animation: rise .8s cubic-bezier(.2,.8,.2,1) both; }
+html.motion .hero > div > *:nth-child(2) { animation-delay: .08s; }
+html.motion .hero > div > *:nth-child(3) { animation-delay: .16s; }
+html.motion .hero > div > *:nth-child(4) { animation-delay: .24s; }
+html.motion .hero > div > *:nth-child(5) { animation-delay: .32s; }
+html.motion .hero .board { animation: rise 1s .2s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.card, .step, .dl, .door { transition: box-shadow .25s, border-color .25s, transform .25s; }
+.dl:hover, .door:hover, .build-card:hover { transform: translateY(-3px); box-shadow: var(--cp-shadow); }
+
+/* d3 timeline */
+.view-switch { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--cp-surface-soft); border: 1px solid var(--cp-border); margin-bottom: 16px; }
+.view-switch button { font: inherit; font-size: 13.5px; font-weight: 600; color: var(--cp-text-muted); background: none; border: 0; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.view-switch button[aria-pressed="true"] { background: var(--cp-surface); color: var(--cp-text); box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12); }
+.tl-wrap { overflow-x: auto; overflow-y: hidden; position: relative; padding-bottom: 4px; }
+.tl { min-width: 720px; }
+.tl svg { display: block; width: 100%; height: auto; overflow: visible; }
+.tl .day-lbl { font-size: 12px; fill: var(--cp-text-soft); }
+.tl .day-lbl.b { font-size: 13px; font-weight: 700; fill: var(--cp-text); }
+.tl .wk-lbl { font-size: 11px; font-weight: 700; letter-spacing: .08em; fill: var(--cp-text-soft); }
+.tl .grid { stroke: var(--cp-border); }
+.tl .busy-col { fill: var(--cp-warning); opacity: .1; }
+.tl .busy-tag rect { fill: var(--cp-warning); }
+.tl .busy-tag text { font-size: 11px; font-weight: 700; fill: var(--cp-bg); }
+.tl .who { font-size: 13.5px; font-weight: 600; fill: var(--cp-text); }
+.tl .role { font-size: 11.5px; fill: var(--cp-text-soft); }
+.tl .bar rect { fill: var(--cp-accent); }
+.tl .bar text { font-size: 12px; font-weight: 600; fill: var(--cp-accent-fg); pointer-events: none; }
+.tl .bar.needs rect { fill: var(--cp-surface); stroke: var(--cp-warning); stroke-width: 2; stroke-dasharray: 5 4; }
+.tl .bar.needs text { fill: var(--cp-warning); }
+.tl .bar.fixed rect { fill: var(--cp-success); }
+.tl .bar { cursor: pointer; outline: none; }
+.tl .bar:hover rect, .tl .bar:focus rect { filter: brightness(1.12); }
+.tl .bar:focus-visible rect { stroke: var(--cp-text); stroke-width: 2; }
+.tl-tip { position: absolute; top: 0; left: 0; z-index: 5; pointer-events: none; background: var(--cp-text); color: var(--cp-bg); border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.4; max-width: 260px; box-shadow: var(--cp-shadow); opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s; }
+.tl-tip.show { opacity: 1; transform: none; }
+.tl-tip b { display: block; font-size: 14px; }
+.tl-tip span { opacity: .8; }
+[hidden] { display: none !important; }
+.sw.tl-out { background: var(--cp-accent); border-color: var(--cp-accent); }
+.sw.tl-busy { background: color-mix(in srgb, var(--cp-warning) 18%, transparent); border-color: transparent; }
+.sw.tl-needs { background: var(--cp-surface); border: 2px dashed var(--cp-warning); }
+
 /* Takeaways */
 .takeaways { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
 @media (max-width: 820px) { .takeaways { grid-template-columns: 1fr; } }
@@ -383,10 +461,11 @@ footer p { margin: 0 0 8px; max-width: 80ch; }
     </a>
     <nav class="topnav" aria-label="Sections">
       <a href="#demo">Demo</a>
-      <a href="#before">Setup</a>
+      <a href="#before">What you need</a>
       <a href="#part-1">Part 1: Agent</a>
       <a href="#part-2">Part 2: App</a>
       <a href="#faq">FAQ</a>
+      <span class="ink" aria-hidden="true"></span>
     </nav>
     <div class="toggles">
       <a class="gh" href="https://github.com/SravaniSeethi/coverage-desk" target="_blank" rel="noopener" aria-label="View the repo on GitHub">
@@ -403,7 +482,24 @@ footer p { margin: 0 0 8px; max-width: 80ch; }
       </button>
     </div>
   </div>
+  <div class="scrollbar" aria-hidden="true"><i id="scrollFill"></i></div>
 </header>
+
+<nav class="rail" id="rail" aria-label="On this page">
+  <ol>
+    <span class="fill" id="railFill"></span>
+    <li><a href="#top" data-sec="top">Overview</a></li>
+    <li><a href="#demo" data-sec="demo">Demo</a></li>
+    <li><a href="#before" data-sec="before">What you need</a></li>
+    <li><a href="#team" data-sec="team">Sample data</a></li>
+    <li><a href="#part-1" data-sec="part-1">Part 1: Agent</a></li>
+    <li><a href="#part-2" data-sec="part-2">Part 2: App</a></li>
+    <li><a href="#four-ways" data-sec="four-ways">Ways to build</a></li>
+    <li><a href="#faq" data-sec="faq">FAQ</a></li>
+    <li><a href="#good-to-know" data-sec="good-to-know">Good to know</a></li>
+    <li><a href="#learn" data-sec="learn">Learn more</a></li>
+  </ol>
+</nav>
 
 
 <main>
@@ -536,8 +632,18 @@ Thanks!</pre></div>
     <h2 id="team-title">Meet the Customer Success team</h2>
     <p class="sub">Eight people, ten working days. Two days have three people out, and one responsibility has nobody covering it. Those are the things your agent and app should catch.</p>
     <div class="card">
-      <div class="cal-wrap"><div class="cal" id="cal" role="table" aria-label="Who's out each weekday, Dec 21 to Jan 1"></div></div>
-      <div class="legend">
+      <div class="view-switch" id="viewSwitch" role="group" aria-label="Choose a view" hidden>
+        <button type="button" data-view="tl" aria-pressed="true">Timeline</button>
+        <button type="button" data-view="cal" aria-pressed="false">By day</button>
+      </div>
+      <div class="tl-wrap" id="tlWrap" hidden><div class="tl" id="timeline"></div><div class="tl-tip" id="tlTip" role="status"></div></div>
+      <div class="cal-wrap" id="calWrap"><div class="cal" id="cal" role="table" aria-label="Who's out each weekday, Dec 21 to Jan 1"></div></div>
+      <div class="legend" id="tlLegend" hidden>
+        <span><i class="sw tl-out"></i>Out, with who's covering</span>
+        <span><i class="sw tl-busy"></i>Three or more people out</span>
+        <span><i class="sw tl-needs"></i>Needs cover (select it to assign Mei)</span>
+      </div>
+      <div class="legend" id="calLegend">
         <span><i class="sw"></i>Out that day, with who's covering</span>
         <span><i class="sw busy"></i>Three or more people out</span>
         <span><i class="sw needs"></i>Needs cover</span>
@@ -914,6 +1020,10 @@ Use a clean, light layout with large, readable text.</pre></div>
   <div class="bar" aria-hidden="true"><div class="fill" id="dockFill"></div></div>
   <button type="button" id="resetBtn">Reset</button>
 </div>
+<button class="totop" id="toTop" type="button" aria-label="Back to top">
+  <svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle class="track" cx="24" cy="24" r="21"/><circle class="prog" id="topRing" cx="24" cy="24" r="21"/></svg>
+  <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -934,6 +1044,7 @@ Use a clean, light layout with large, readable text.</pre></div>
     "07-who-it-is": 23.2, "08-build-the-app": 29.4, "09-tour-the-board": 36.7,
     "10-one-small-change": 21.7, "11-publish-and-share": 33.6, "12-admin-sees-it": 35.6
   };
+  window.CD = { DATA, gap: () => gapCovered };
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -1101,6 +1212,7 @@ Use a clean, light layout with large, readable text.</pre></div>
       : "Aisha is out Thu Dec 31, and nobody is covering the <b>Wingtip support queue</b>.";
     $("#coverBtn").textContent = gapCovered ? "Undo" : "Ask Mei to cover";
     renderCal();
+    window.dispatchEvent(new CustomEvent("cd-gap", { detail: gapCovered }));
   }
   $("#coverBtn").addEventListener("click", () => {
     gapCovered = !gapCovered;
@@ -1255,6 +1367,194 @@ Use a clean, light layout with large, readable text.</pre></div>
   paintGap();
   paintProgress(false);
 })();
+</script>
+<script>
+/* Scroll experience: progress bar, back to top, active section, reveals */
+(() => {
+  const $ = (s) => document.querySelector(s), $$ = (s) => Array.from(document.querySelectorAll(s));
+  const motion = document.documentElement.classList.contains("motion");
+  const fill = $("#scrollFill"), toTop = $("#toTop"), ring = $("#topRing");
+  const C = 2 * Math.PI * 21;
+  ring.style.strokeDasharray = C;
+  let ticking = false;
+  function onScroll() {
+    ticking = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const f = max > 0 ? Math.min(1, scrollY / max) : 0;
+    fill.style.transform = "scaleX(" + f + ")";
+    ring.style.strokeDashoffset = C * (1 - f);
+    toTop.classList.toggle("show", scrollY > 700);
+  }
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  addEventListener("resize", onScroll);
+  onScroll();
+  toTop.addEventListener("click", () => {
+    scrollTo({ top: 0, behavior: motion ? "smooth" : "auto" });
+    history.replaceState(null, "", location.pathname + location.search);
+    $(".brand").focus({ preventScroll: true });
+  });
+
+  /* Active section: top nav ink + side rail */
+  const navLinks = $$(".topnav a"), ink = $(".topnav .ink");
+  const railLinks = $$("#rail a"), railFill = $("#railFill");
+  const ids = railLinks.map((a) => a.dataset.sec);
+  const secs = ids.map((id) => id === "top" ? $(".hero") : document.getElementById(id)).filter(Boolean);
+  function moveInk(a) {
+    if (!a) { ink.style.opacity = 0; return; }
+    ink.style.opacity = 1; ink.style.width = a.offsetWidth - 20 + "px";
+    ink.style.transform = "translateX(" + (a.offsetLeft + 10) + "px)";
+  }
+  let current = "";
+  function spy() {
+    const line = innerHeight * 0.35;
+    let id = "top";
+    secs.forEach((sec, i) => { if (sec.getBoundingClientRect().top <= line) id = ids[i]; });
+    if (id === current) return;
+    current = id;
+    const idx = ids.indexOf(id);
+    railLinks.forEach((a, i) => { a.classList.toggle("active", i === idx); a.classList.toggle("seen", i < idx); a.toggleAttribute("aria-current", i === idx); });
+    const act = railLinks[idx];
+    if (act) railFill.style.height = Math.max(0, act.parentElement.offsetTop + act.offsetHeight / 2 - 8) + "px";
+    const navMatch = navLinks.find((a) => a.getAttribute("href") === "#" + id);
+    navLinks.forEach((a) => a.classList.toggle("active", a === navMatch));
+    moveInk(navMatch);
+  }
+  addEventListener("scroll", () => requestAnimationFrame(spy), { passive: true });
+  addEventListener("resize", () => { current = ""; spy(); });
+  spy();
+
+  /* Reveal on scroll */
+  if (motion && "IntersectionObserver" in window) {
+    const targets = $$("section.block .kicker, section.block > h2, section.block > .sub, .part-head, .card, .step, .dl, .door, .takeaway, .reel, details.card");
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    targets.forEach((t) => {
+      if (t.closest(".hero") || t.closest(".rv")) return;
+      const sibs = Array.from(t.parentElement.children).filter((c) => targets.includes(c));
+      t.style.setProperty("--d", Math.min(sibs.indexOf(t), 5) * 70 + "ms");
+      t.classList.add("rv");
+      io.observe(t);
+    });
+  }
+})();
+</script>
+<script type="module">
+/* Who's out timeline, drawn with d3 */
+const wrap = document.getElementById("tlWrap");
+let d3;
+try { d3 = await import("https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm"); } catch (e) { d3 = null; }
+if (d3 && window.CD) {
+  const { DATA } = window.CD;
+  const DAYS = ["2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-28","2026-12-29","2026-12-30","2026-12-31","2027-01-01"];
+  const fmt = (iso, o) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", o);
+  const first = (n) => n.split(" ")[0];
+  const motion = document.documentElement.classList.contains("motion");
+  const W = 900, L = 170, R = 10, T = 88, ROW = 44, H = T + DATA.length * ROW + 8;
+  const counts = DAYS.map((d) => DATA.filter((r) => r[2] <= d && r[3] >= d).length);
+
+  // x: two weeks with a gap for the weekend
+  const gapW = 26, colW = (W - L - R - gapW) / DAYS.length;
+  const x = (i) => L + i * colW + (i >= 5 ? gapW : 0);
+  const idx = (iso) => DAYS.indexOf(iso);
+
+  const svg = d3.select("#timeline").append("svg")
+    .attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img")
+    .attr("aria-label", "Timeline of who is out each weekday from Dec 21 to Jan 1. Dec 24 and Dec 31 have three people out. Aisha's Wingtip support queue on Dec 31 needs cover.");
+
+  // week labels
+  [["WEEK OF DEC 21", 0], ["WEEK OF DEC 28", 5]].forEach(([t, i]) => svg.append("text").attr("class", "wk-lbl").attr("x", x(i) + 6).attr("y", 14).text(t));
+
+  // busy columns
+  DAYS.forEach((d, i) => {
+    if (counts[i] < 3) return;
+    svg.append("rect").attr("class", "busy-col").attr("x", x(i) + 2).attr("y", 24).attr("width", colW - 4).attr("height", H - 24).attr("rx", 10);
+    const g = svg.append("g").attr("class", "busy-tag").attr("transform", `translate(${x(i) + colW / 2},${T - 16})`);
+    g.append("rect").attr("x", -25).attr("y", -10).attr("width", 50).attr("height", 18).attr("rx", 9);
+    g.append("text").attr("text-anchor", "middle").attr("y", 3).text(counts[i] + " out");
+  });
+
+  // day labels and counts
+  DAYS.forEach((d, i) => {
+    const cx = x(i) + colW / 2;
+    svg.append("text").attr("class", "day-lbl").attr("x", cx).attr("y", 34).attr("text-anchor", "middle").text(fmt(d, { weekday: "short" }));
+    svg.append("text").attr("class", "day-lbl b").attr("x", cx).attr("y", 50).attr("text-anchor", "middle").text(fmt(d, { month: "short", day: "numeric" }));
+  });
+
+  // grid lines
+  DATA.forEach((r, j) => svg.append("line").attr("class", "grid").attr("x1", 0).attr("x2", W - R).attr("y1", T + j * ROW).attr("y2", T + j * ROW));
+
+  // people
+  const rows = svg.selectAll("g.row").data(DATA).join("g").attr("class", "row").attr("transform", (r, j) => `translate(0,${T + j * ROW})`);
+  rows.append("text").attr("class", "who").attr("x", 0).attr("y", 20).text((r) => r[0]);
+  rows.append("text").attr("class", "role").attr("x", 0).attr("y", 36).text((r) => r[1].replace("Senior Customer Success Manager", "Senior CSM").replace("Customer Success Manager", "CSM"));
+
+  const tip = document.getElementById("tlTip");
+  const bars = rows.append("g").attr("class", "bar").attr("tabindex", 0).attr("role", "button");
+  bars.append("rect").attr("x", (r) => x(idx(r[2])) + 4).attr("y", 8).attr("height", ROW - 16).attr("rx", 8)
+    .attr("width", (r) => x(idx(r[3])) + colW - 4 - (x(idx(r[2])) + 4));
+  bars.append("text").attr("x", (r) => x(idx(r[2])) + 14).attr("y", ROW / 2 + 4);
+
+  function paint() {
+    const fixed = window.CD.gap();
+    bars.attr("class", (r) => "bar" + (r[6] === "Needs cover" ? (fixed ? " fixed" : " needs") : ""))
+      .attr("aria-label", (r) => label(r, fixed));
+    bars.select("text").text((r) => r[6] === "Needs cover" ? (fixed ? "→ Mei" : "Needs cover") : "→ " + first(r[4]));
+  }
+  function label(r, fixed) {
+    const cover = r[6] === "Needs cover" ? (fixed ? "Mei Chen covers" : "Nobody is covering it") : r[4] + " covers";
+    const dates = r[2] === r[3] ? fmt(r[2], { weekday: "short", month: "short", day: "numeric" }) : fmt(r[2], { month: "short", day: "numeric" }) + " – " + fmt(r[3], { month: "short", day: "numeric" });
+    return `${r[0]}, out ${dates}. ${r[5]}: ${cover}.`;
+  }
+  function show(ev, r) {
+    const fixed = window.CD.gap();
+    const dates = r[2] === r[3] ? fmt(r[2], { weekday: "short", month: "short", day: "numeric" }) : fmt(r[2], { weekday: "short", month: "short", day: "numeric" }) + " – " + fmt(r[3], { weekday: "short", month: "short", day: "numeric" });
+    tip.innerHTML = "";
+    const b = document.createElement("b"); b.textContent = r[0]; tip.appendChild(b);
+    tip.appendChild(document.createTextNode(dates)); tip.appendChild(document.createElement("br"));
+    const s = document.createElement("span"); s.textContent = r[5] + ": "; tip.appendChild(s);
+    tip.appendChild(document.createTextNode(r[6] === "Needs cover" ? (fixed ? "Mei covers" : "needs cover") : first(r[4]) + " covers"));
+    const box = wrap.getBoundingClientRect(), t = ev.currentTarget.getBoundingClientRect();
+    let left = t.left - box.left + wrap.scrollLeft + t.width / 2 - 130;
+    left = Math.max(4, Math.min(left, wrap.scrollWidth - 264));
+    tip.style.left = left + "px";
+    const below = t.bottom - box.top + 8, h = tip.offsetHeight || 72;
+    tip.style.top = (below + h > box.height ? t.top - box.top - h - 8 : below) + "px";
+    tip.classList.add("show");
+  }
+  const hide = () => tip.classList.remove("show");
+  bars.on("mouseenter focus", function (ev, r) { show(ev, r); }).on("mouseleave blur", hide)
+      .on("click keydown", function (ev, r) {
+        if (ev.type === "keydown" && ev.key !== "Enter" && ev.key !== " ") return;
+        if (r[6] === "Needs cover") { ev.preventDefault(); document.getElementById("coverBtn").click(); paint(); show(ev, r); }
+      });
+  addEventListener("cd-gap", () => { paint(); });
+  paint();
+
+  // animate in when the chart scrolls into view
+  function play() {
+    if (!motion) return;
+    bars.select("rect").each(function () { this.dataset.w = this.getAttribute("width"); this.setAttribute("width", 0); });
+    bars.attr("opacity", 0);
+    bars.transition().delay((r, j) => 150 + j * 90).duration(10).attr("opacity", 1);
+    bars.select("rect").transition().delay((r, j) => 150 + j * 90).duration(700).ease(d3.easeCubicOut).attr("width", function () { return this.dataset.w; });
+    svg.selectAll(".busy-col, .busy-tag").attr("opacity", 0).transition().delay(300).duration(700).attr("opacity", null);
+  }
+  let played = false;
+  const io = new IntersectionObserver((es) => { if (es[0].isIntersecting && !played) { played = true; play(); io.disconnect(); } }, { threshold: 0.25 });
+
+  // view switch
+  const sw = document.getElementById("viewSwitch"), cal = document.getElementById("calWrap");
+  const legT = document.getElementById("tlLegend"), legC = document.getElementById("calLegend");
+  sw.hidden = false; wrap.hidden = false; cal.hidden = true; legT.hidden = false; legC.hidden = true;
+  io.observe(wrap);
+  sw.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const tl = b.dataset.view === "tl";
+    sw.querySelectorAll("button").forEach((o) => o.setAttribute("aria-pressed", o === b ? "true" : "false"));
+    wrap.hidden = !tl; cal.hidden = tl; legT.hidden = !tl; legC.hidden = tl; hide();
+  });
+}
 </script>
 </body>
 </html>

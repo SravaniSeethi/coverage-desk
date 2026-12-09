@@ -372,14 +372,15 @@ footer p { margin: 0 0 8px; max-width: 80ch; }
 .topnav a { position: relative; transition: color .2s, background .2s; }
 .topnav a.active { color: var(--cp-text); font-weight: 600; }
 .topnav .ink { position: absolute; bottom: -12px; height: 2px; border-radius: 2px; background: var(--cp-accent); left: 0; width: 0; opacity: 0; transition: transform .35s cubic-bezier(.2,.8,.2,1), width .35s cubic-bezier(.2,.8,.2,1), opacity .2s; }
-.totop { position: fixed; right: 18px; bottom: 84px; z-index: 56; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--cp-border); background: var(--cp-panel-strong); color: var(--cp-text); box-shadow: var(--cp-shadow); cursor: pointer; display: grid; place-items: center; opacity: 0; transform: translateY(14px) scale(.9); pointer-events: none; transition: opacity .25s, transform .25s, background .2s; backdrop-filter: blur(6px); }
+.totop { position: fixed; right: 18px; bottom: 84px; z-index: 56; width: 48px; height: 48px; padding: 0; border-radius: 50%; border: 0; background: var(--cp-panel-strong); color: var(--cp-text); box-shadow: var(--cp-shadow); cursor: pointer; display: grid; place-items: center; opacity: 0; transform: translateY(14px) scale(.9); pointer-events: none; transition: opacity .25s, transform .25s, background .2s; backdrop-filter: blur(6px); }
 .totop.show { opacity: 1; transform: none; pointer-events: auto; }
-.totop:hover { background: var(--cp-accent); color: var(--cp-accent-fg); border-color: var(--cp-accent); }
+.totop:hover { background: var(--cp-accent); color: var(--cp-accent-fg); }
 .totop svg { grid-area: 1 / 1; }
 .totop .ring { width: 48px; height: 48px; transform: rotate(-90deg); }
 .totop .ring circle { fill: none; stroke-width: 2.5; }
 .totop .ring .track { stroke: var(--cp-border); }
 .totop .ring .prog { stroke: var(--cp-accent); stroke-linecap: round; }
+.totop:hover .ring .track { stroke: var(--cp-accent); }
 .totop:hover .ring .prog { stroke: var(--cp-accent-fg); }
 .totop .arrow { width: 18px; height: 18px; }
 @media (max-width: 560px) { .totop { bottom: 76px; right: 12px; } }
@@ -1021,7 +1022,7 @@ Use a clean, light layout with large, readable text.</pre></div>
   <button type="button" id="resetBtn">Reset</button>
 </div>
 <button class="totop" id="toTop" type="button" aria-label="Back to top">
-  <svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle class="track" cx="24" cy="24" r="21"/><circle class="prog" id="topRing" cx="24" cy="24" r="21"/></svg>
+  <svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle class="track" cx="24" cy="24" r="22.75"/><circle class="prog" id="topRing" cx="24" cy="24" r="22.75"/></svg>
   <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1374,7 +1375,7 @@ Use a clean, light layout with large, readable text.</pre></div>
   const $ = (s) => document.querySelector(s), $$ = (s) => Array.from(document.querySelectorAll(s));
   const motion = document.documentElement.classList.contains("motion");
   const fill = $("#scrollFill"), toTop = $("#toTop"), ring = $("#topRing");
-  const C = 2 * Math.PI * 21;
+  const C = 2 * Math.PI * 22.75;
   ring.style.strokeDasharray = C;
   let ticking = false;
   function onScroll() {

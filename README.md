@@ -26,6 +26,7 @@ Each part works on its own. Agent accounts are a [Frontier preview](https://lear
 
 The [walkthrough](https://sravaniseethi.github.io/coverage-desk/) has every step with a clip, what to check, and copy buttons.
 
+
 ## The demo, step by step
 
 | | Part 1 · Agent | | Part 2 · App |

@@ -57,7 +57,7 @@ Check: Dec 24 (Alex, Jordan, Hannah) and Dec 31 (Priya, Samuel, Aisha) turn red.
 ------------------------------------------
 Make it festive for the holidays, with warm reds and greens. Keep the text large and readable.
 
-Add light, dark and high contrast modes, with a toggle in the header.
+Add light and dark modes, with a toggle in the header.
 
 Add falling snowflakes to make it fun.
 
@@ -66,13 +66,12 @@ Add a "Coverage gaps" banner at the top listing responsibilities with no one cov
 Make the calendar grid readable on a phone.
 
 Tip: while a change builds, open the app-name menu and look at Data and Connections to see the SharePoint list behind it.
-Running this live? A style change can take a minute or more, so keep a tab with the finished version open as a backup.
 
 
 6. PUBLISH AND SHARE
 --------------------
 Publish, review any validation messages, then confirm.
-Share with your team (a person, or a Microsoft 365 or security group).
+Share with your team (a person, or a Microsoft 365 or security group). We used a security group called "Customer Success team". Your admin's sharing policies decide which options you see.
 People you share with still need access to the SharePoint list. Sharing the app doesn't give them access to the data.
 
 
@@ -80,4 +79,6 @@ People you share with still need access to the SharePoint list. Sharing the app 
 -------------------------------------------
 Apps > All apps > Managed apps. Find Holiday Coverage Board to see its owner, status, location and environment group.
 Open it for Details, Usage, Monitor (alert rules) and Connectors (SharePoint).
-It took a few minutes to show up for us after publishing.
+New and updated apps show up within 15 minutes, so publish a while before you need to show it.
+IT can also block an app or delete it from this list.
+The admin-center clip was recorded in a second demo tenant, with the same app built from the same prompt and list.

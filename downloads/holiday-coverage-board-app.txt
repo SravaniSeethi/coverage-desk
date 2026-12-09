@@ -37,12 +37,12 @@ If it asks follow-up questions, answer in one line:
 - Everyone on the team can view it. The team lead edits coverage.
 
 Check: tiles show 8 people out, busiest days Thu Dec 24 and Thu Dec 31, and 1 responsibility that needs cover.
-The build took about 9 minutes for us.
+The build took about 9 minutes for me.
 
 
 3. FIX THE GAP (in the preview)
 -------------------------------
-Turn on "Needs cover", open Aisha's entry, pick a teammate who's in that day (we picked Mei Chen), then save.
+Turn on "Needs cover", open Aisha's entry, pick a teammate who's in that day (I picked Mei Chen), then save.
 Check: the tile changes to 0, and the SharePoint list updates.
 
 
@@ -71,7 +71,7 @@ Tip: while a change builds, open the app-name menu and look at Data and Connecti
 6. PUBLISH AND SHARE
 --------------------
 Publish, review any validation messages, then confirm.
-Share with your team (a person, or a Microsoft 365 or security group). We used a security group called "Customer Success team". Your admin's sharing policies decide which options you see.
+Share with your team (a person, or a Microsoft 365 or security group). I used a security group called "Customer Success team". Your admin's sharing policies decide which options you see.
 People you share with still need access to the SharePoint list. Sharing the app doesn't give them access to the data.
 
 

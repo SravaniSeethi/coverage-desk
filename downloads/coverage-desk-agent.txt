@@ -49,7 +49,7 @@ Always:
 3. KNOWLEDGE
 ------------
 Upload team-time-off.xlsx. It leaves Dec 28-29 open so you can add your own time off in Teams (6a below).
-Optional: we turned off web search so answers come only from the team's data.
+Optional: I turned off web search so answers come only from the team's data.
 
 
 4. AGENT ACCOUNT (Agent account > Add account > Continue)
@@ -68,7 +68,7 @@ Select Publish. The account goes live when publishing succeeds.
 
 6. TEAMS PROMPTS
 ----------------
-Add Coverage Desk as a member of a team (we used a private team "Customer Success" with a channel "Holiday coverage").
+Add Coverage Desk as a member of a team (I used a private team "Customer Success" with a channel "Holiday coverage").
 In each message, type @ and pick Coverage Desk first, then paste the rest.
 
 a) Tell it your time off

@@ -82,7 +82,7 @@ People you share with still need access to the SharePoint list. Sharing the app 
 
 7. SEE IT IN THE MICROSOFT 365 ADMIN CENTER
 -------------------------------------------
-Apps > All apps > Managed apps. Find Holiday Coverage Board to see its owner, status, location and environment group.
+Apps > All apps, where Copilot Managed Runtime apps are listed. Find Holiday Coverage Board to see its owner, status, location and environment group.
 Open it for Details, Usage, Monitor (alert rules) and Connectors (SharePoint).
 New and updated apps show up within 15 minutes, so publish a while before you need to show it.
 IT can also block an app or delete it from this list.

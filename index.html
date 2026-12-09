@@ -595,7 +595,7 @@ html.motion .hero .board { animation: rise 1s .2s cubic-bezier(.2,.8,.2,1) both;
       <div class="card req">
         <h3>For Part 1, the agent</h3>
         <ul>
-          <li>Your tenant is enrolled in the <a href="https://learn.microsoft.com/en-us/microsoft-365/admin/manage/get-started-frontier" target="_blank" rel="noopener">Frontier program</a>, with Microsoft&nbsp;365 Frontier for AI Teammates licenses free. The agent uses one when you publish.</li>
+          <li>Your tenant is enrolled in the <a href="https://learn.microsoft.com/en-us/microsoft-365/admin/manage/get-started-frontier" target="_blank" rel="noopener">Frontier program</a>, with the Microsoft Agent&nbsp;365 Terms of Service accepted, and Microsoft&nbsp;365 Frontier for AI Teammates licenses free. The agent uses one when you publish.</li>
           <li>A maker license: Microsoft&nbsp;365 E5 with the Agent&nbsp;365 add-on, or Microsoft&nbsp;365 E7.</li>
           <li>An environment on the <a href="https://learn.microsoft.com/en-us/power-platform/admin/early-release" target="_blank" rel="noopener">early release cycle</a>, with agent accounts turned on by your admin (two steps, below).</li>
           <li><a href="https://copilotstudio.preview.microsoft.com/" target="_blank" rel="noopener">Copilot Studio Preview</a>, where the <b>Agent account</b> button lives.</li>
@@ -622,7 +622,7 @@ html.motion .hero .board { animation: rise 1s .2s cubic-bezier(.2,.8,.2,1) both;
 
 2. Power Platform admin center: go to Copilot > Settings > Agent accounts, and turn it on for an environment on the early release cycle.
 
-It also needs our tenant enrolled in the Frontier program with a Microsoft 365 Frontier for AI Teammates license free, and a maker license for me (Microsoft 365 E5 with the Agent 365 add-on, or E7).
+It also needs our tenant enrolled in the Frontier program (accepting the Microsoft Agent 365 Terms of Service as part of enrollment) with a Microsoft 365 Frontier for AI Teammates license free, and a maker license for me (Microsoft 365 E5 with the Agent 365 add-on, or E7).
 
 Docs: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-agent-account#turn-on-agent-accounts
 
@@ -959,12 +959,12 @@ Use a clean, light layout with large, readable text.</pre></div>
     <h2 id="faq-title">What people usually ask</h2>
     <div class="faq">
       <details class="card"><summary>How is this different from a personal agent?</summary><p>A personal agent works for you, on your goals. An agent with its own account is built for a team process: the whole team works with it, it has its own identity and mailbox, and it reports to a human owner.</p></details>
-      <details class="card"><summary>Whose permissions does the agent use?</summary><p>Its own. It has its own Microsoft Entra account and only reaches what that account has been given, and what it does is attributed to it. Tools set up for end-user authentication still ask each person to sign in. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-agent-account#configure-tools-and-end-user-authentication" target="_blank" rel="noopener">Tools and authentication</a></p></details>
+      <details class="card"><summary>Whose permissions does the agent use?</summary><p>Its own. It has its own Microsoft Entra account and only reaches what that account has been given, and what it does is attributed to it. Where a tool supports it, it runs as the agent's account. If a tool acts as a specific person, that person signs in first. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-agent-account#configure-tools-and-end-user-authentication" target="_blank" rel="noopener">Tools and authentication</a></p></details>
       <details class="card"><summary>Does Coverage Desk update the SharePoint list?</summary><p>No. In this demo it answers from the Excel file and remembers what people tell it. Only the app in Part 2 writes to the list. If you want the agent to write somewhere too, add a tool for it and check which identity that tool uses.</p></details>
       <details class="card"><summary>Can it repeat something one person told it?</summary><p>Yes. It keeps one shared memory for everyone it works with, and there's no privacy boundary between users. It's guided not to bring up one person's details with someone else, but share only what you'd share with the team. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-agent-account#who-can-see-shared-memory" target="_blank" rel="noopener">Who can see shared memory</a></p></details>
       <details class="card"><summary>Does sharing the app share the data?</summary><p>No. The app reads and writes as the person using it, so they only see what they can already access. Give them access to the SharePoint list too. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/apps-experience/publish-share-app#data-access-and-consent" target="_blank" rel="noopener">Data access and consent</a></p></details>
       <details class="card"><summary>Should I build this in Power Apps instead?</summary><p>It's not either-or. Canvas and model-driven apps are still the right choice for structured apps that need precise design and detailed maker control. An app like this one suits starting from a prompt, working on real code underneath, and landing in the Microsoft&nbsp;365 admin center automatically.</p></details>
-      <details class="card"><summary>Can I use my own team's data?</summary><p>Yes. Point the agent's knowledge at your own file or SharePoint list, and change the list name in the build prompt. Keep the same columns and the prompts work as written.</p></details>
+      <details class="card"><summary>Can I use my own team's data?</summary><p>Yes. Point the agent's knowledge at your own file or SharePoint list, and change the list name in the build prompt. Change the team name and dates in the instructions and the build prompt too. Keep the same columns and the rest works as written.</p></details>
       <details class="card"><summary>Why isn't the agent answering someone?</summary><p>It doesn't respond to anyone outside your tenant, and in email it only responds in conversations with up to 250 people. It also can't open files with protecting sensitivity labels. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-agent-account#current-limitations" target="_blank" rel="noopener">Current limitations</a></p></details>
     </div>
   </section>
@@ -980,10 +980,10 @@ Use a clean, light layout with large, readable text.</pre></div>
       <div class="card"><h3>It works inside your tenant</h3><p>The agent doesn't respond to anyone outside your tenant, so keep guests out of its conversations.</p><a class="src" href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-agent-account#current-limitations" target="_blank" rel="noopener">Current limitations</a></div>
       <div class="card"><h3>No Agent account button?</h3><p>Check that you're in Copilot Studio Preview and your early release environment. Then ask your admin to turn on agent accounts and include you.</p><a class="src" href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-agent-account#turn-on-agent-accounts" target="_blank" rel="noopener">Turn on agent accounts</a></div>
       <div class="card"><h3>Apps use each person's access</h3><p>The app reads and writes data as the person using it. Give your team access to the SharePoint list as well as the app.</p><a class="src" href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/apps-experience/publish-share-app#data-access-and-consent" target="_blank" rel="noopener">Data access and consent</a></div>
-      <div class="card"><h3>It uses Copilot Credits</h3><p>Building, testing and using the agent and the app can consume Copilot Credits. The agent's account also takes one Frontier for AI Teammates license, which is separate.</p><a class="src" href="https://learn.microsoft.com/en-us/microsoft-365/copilot/usage-based-billing-overview-copilot-credits" target="_blank" rel="noopener">Usage-based billing</a></div>
+      <div class="card"><h3>It uses Copilot Credits</h3><p>Building, testing and using the agent and the app can consume Copilot Credits. The agent's account also takes one Frontier for AI Teammates license, which is separate.</p><a class="src" href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/billing-credit-overview" target="_blank" rel="noopener">Copilot Credits in Copilot Studio</a></div>
       <div class="card"><h3>Publishing failed?</h3><p>If no Frontier for AI Teammates license is free when you publish, publishing fails. Ask your admin to free one up from another agent, then publish again.</p><a class="src" href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-agent-account#publish-to-activate-the-account" target="_blank" rel="noopener">Publish to activate the account</a></div>
       <div class="card"><h3>What worked for us in Teams</h3><p>We @mentioned it in a team channel, and it replied in the thread in under a minute. Pick it from the @ list so the mention is real.</p></div>
-      <div class="card"><h3>Screens may change</h3><p>Agent accounts are a Frontier preview, and building apps in Copilot Studio was labelled preview when we recorded this in December 2026.</p></div>
+      <div class="card"><h3>Screens may change</h3><p>Agent accounts and publishing apps from Copilot Code are Frontier previews. Building apps in Copilot Studio and the CLI guide were labelled preview when we recorded this in December 2026.</p></div>
     </div>
   </section>
 
@@ -1002,7 +1002,7 @@ Use a clean, light layout with large, readable text.</pre></div>
       <li><a href="https://learn.microsoft.com/en-us/copilot/managed-runtime/admin/apps/inventory" target="_blank" rel="noopener">View and oversee apps</a><span>All apps in the Microsoft 365 admin center</span></li>
       <li><a href="https://learn.microsoft.com/en-us/copilot/managed-runtime/" target="_blank" rel="noopener">Microsoft Copilot Managed Runtime</a><span>Where apps like this one run</span></li>
       <li><a href="https://learn.microsoft.com/en-us/copilot/managed-runtime/developer/apps/quickstart-github-copilot" target="_blank" rel="noopener">Build an app with GitHub Copilot or Claude Code</a><span>The pro-code path</span></li>
-      <li><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/usage-based-billing-overview-copilot-credits" target="_blank" rel="noopener">Copilot Credits and usage-based billing</a><span>What building and running costs</span></li>
+      <li><a href="https://learn.microsoft.com/en-us/copilot/plan/usage-based-billing-overview-copilot-credits" target="_blank" rel="noopener">Copilot Credits and usage-based billing</a><span>What building and running costs</span></li>
     </ul>
   </section>
 
@@ -1252,7 +1252,7 @@ Use a clean, light layout with large, readable text.</pre></div>
     "05-new-years-eve-gap": "Three people are out on Dec 31, and nobody is covering the Wingtip support queue. It flags both.",
     "06-email-as-itself": "The summary arrives from Coverage Desk's own mailbox, including the time off it was told about earlier.",
     "07-who-it-is": "Its People card: an AI agent with its own email address, a manager, and a notice about shared memory.",
-    "08-build-the-app": "In Copilot Studio, App with one prompt. It plans the app, connects to the SharePoint list and writes the code.",
+    "08-build-the-app": "In Copilot Studio, select App and send one prompt. It plans the app, connects to the SharePoint list and writes the code.",
     "09-tour-the-board": "Tiles, a calendar of who's out, and a table. Assigning Mei to the Wingtip queue saves straight to the list.",
     "10-one-small-change": "One sentence in chat, and the days with three or more people out turn red.",
     "11-publish-and-share": "Publish, get a link, share with a group. People still need access to the list itself.",

@@ -65,7 +65,7 @@ assets/
 - An agent with an account keeps **one shared memory** for everyone it works with. Give it team information, not private files. ([Memory](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-agent-account#memory))
 - It **can't read documents with protecting sensitivity labels**, and it doesn't respond to people outside your tenant. ([Current limitations](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-agent-account#current-limitations))
 - Apps read and write data **as the person using them**. Share the SharePoint list as well as the app. ([Data access and consent](https://learn.microsoft.com/en-us/microsoft-copilot-studio/apps-experience/publish-share-app#data-access-and-consent))
-- Building and using agents and apps can consume **Copilot Credits**. ([Usage-based billing](https://learn.microsoft.com/en-us/microsoft-365/copilot/usage-based-billing-overview-copilot-credits))
+- Building and using agents and apps can consume **Copilot Credits**. ([Copilot Credits in Copilot Studio](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/billing-credit-overview))
 
 ## Learn more
 

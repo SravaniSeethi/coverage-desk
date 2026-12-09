@@ -6,7 +6,7 @@ Where: Copilot Studio Preview (https://copilotstudio.preview.microsoft.com), in 
 Knowledge file: team-time-off.xlsx (in this folder)
 
 Before you start (Part 1 needs a Frontier preview):
-- Tenant enrolled in the Frontier program, with a Microsoft 365 Frontier for AI Teammates license free (the agent uses one when you publish)
+- Tenant enrolled in the Frontier program (with the Microsoft Agent 365 Terms of Service accepted), and a Microsoft 365 Frontier for AI Teammates license free (the agent uses one when you publish)
 - Maker license: Microsoft 365 E5 with the Agent 365 add-on, or Microsoft 365 E7
 - Environment on the early release cycle, with agent accounts turned on by an admin:
     1) Microsoft 365 admin center > All agents > filter Agent template: Yes > Copilot Studio (Frontier) > Activate (include you at the Users step)

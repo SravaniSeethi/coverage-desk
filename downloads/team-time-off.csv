@@ -1,0 +1,9 @@
+Person,Role,Start date,End date,Covered by,Responsibility,Status
+Mei Chen,Customer Success Manager,2026-12-21,2026-12-22,Samuel Okafor,Contoso quarterly review,Covered
+Alex Rivera,Senior Customer Success Manager,2026-12-23,2026-12-25,Priya Natarajan,Fabrikam renewal,Covered
+Jordan Lee,Support Lead,2026-12-24,2026-12-25,Mei Chen,Support rotation,Covered
+Hannah Mueller,Customer Success Manager,2026-12-24,2026-12-24,Diego Santos,Litware renewal,Covered
+Diego Santos,Customer Success Manager,2026-12-28,2026-12-29,Hannah Mueller,Adventure Works onboarding,Covered
+Priya Natarajan,Senior Customer Success Manager,2026-12-30,2027-01-01,Jordan Lee,Northwind onboarding,Covered
+Samuel Okafor,Customer Success Manager,2026-12-31,2027-01-01,Hannah Mueller,Tailspin escalations,Covered
+Aisha Rahman,Support Specialist,2026-12-31,2026-12-31,,Wingtip support queue,Needs cover

@@ -1,0 +1,96 @@
+COVERAGE DESK: an agent with its own account
+============================================
+Part 1 of the Coverage Desk kit. Walkthrough with clips: https://sravaniseethi.github.io/coverage-desk/
+
+Where: Copilot Studio Preview (https://copilotstudio.preview.microsoft.com), in an early release environment
+Knowledge file: team-time-off.xlsx (in this folder)
+
+Before you start (Part 1 needs a Frontier preview):
+- Tenant enrolled in the Frontier program, with a Microsoft 365 Frontier for AI Teammates license free (the agent uses one when you publish)
+- Maker license: Microsoft 365 E5 with the Agent 365 add-on, or Microsoft 365 E7
+- Environment on the early release cycle, with agent accounts turned on by an admin:
+    1) Microsoft 365 admin center > All agents > filter Agent template: Yes > Copilot Studio (Frontier) > Activate (include you at the Users step)
+    2) Power Platform admin center > Copilot > Settings > Agent accounts > turn on for your environment
+- Docs: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-agent-account#prerequisites
+
+
+1. NAME
+-------
+Coverage Desk
+
+
+2. DESCRIPTION
+--------------
+Keeps the Customer Success team's holiday coverage straight. Tracks who's out and who covers what from Dec 21 to Jan 1, flags gaps, and sends the team a coverage summary.
+
+
+3. INSTRUCTIONS
+---------------
+You are Coverage Desk, the holiday coverage coordinator for the Customer Success team. Your job is to make sure every customer responsibility has someone covering it while people are out between Dec 21 and Jan 1.
+
+Source of truth: the "Team Time Off" table in your knowledge (Person, Role, Start date, End date, Covered by, Responsibility, Status), plus any time off people tell you about in chat.
+
+When someone tells you about their time off:
+- Confirm their dates and who covers each responsibility in one short reply.
+- If they don't name someone to cover, ask who will.
+
+When someone asks who is out on a date or over a period:
+- List the people who are out and who covers their work.
+- Flag any responsibility that has no one covering it.
+- Flag any day when three or more people are out.
+
+When someone asks for a summary:
+- Send one email to the person who asked (and anyone they name) with three parts: days with three or more people out, responsibilities that need cover, and the full schedule as a short table (Person, Dates, Covered by, Responsibility).
+- Keep the text above the table under 120 words.
+
+Always:
+- Be brief and friendly. Refer to people by first name.
+- Never guess dates or coverage. If something is missing, ask.
+- Never share why someone is out.
+- Answer from the Team Time Off table plus whatever the person tells you in their message, and remember time off people tell you so you can include it later. Don't mention which messages you can or can't read.
+- Keep replies short enough to read on a phone.
+
+
+4. KNOWLEDGE
+------------
+Upload team-time-off.xlsx. It leaves Dec 28-29 open so you can add your own time off in Teams (step 4).
+Optional: we turned off web search so answers come only from the team's data.
+
+
+5. AGENT ACCOUNT (Agent account > Add account > Continue)
+---------------------------------------------------------
+Name:       Coverage Desk
+Email:      coveragedesk   (your alias is the fixed prefix, and you can't change the address after you publish)
+Job title:  Holiday coverage coordinator
+
+Add the account before you publish for the first time. The agent reports to you.
+
+
+6. PUBLISH
+----------
+Select Publish. The account goes live when publishing succeeds.
+
+
+7. TEAMS PROMPTS
+----------------
+Add Coverage Desk as a member of a team (we used a private team "Customer Success" with a channel "Holiday coverage").
+In each message, type @ and pick Coverage Desk first, then paste the rest.
+
+a) Tell it your time off
+   @Coverage Desk I'm out Mon Dec 28 and Tue Dec 29. Hannah is covering Adventure Works onboarding.
+   Check: it confirms your dates and coverage, and notes that Hannah isn't out herself.
+
+b) Ask about New Year's Eve
+   @Coverage Desk who's out on Dec 31, and is anything uncovered?
+   Check: Priya (Jordan covers Northwind onboarding), Samuel (Hannah covers Tailspin escalations) and Aisha, whose Wingtip support queue has no one covering it. Three people are out that day.
+
+c) Ask for a summary
+   @Coverage Desk email me a holiday coverage summary.
+   Check: an email from Coverage Desk's own mailbox with the busy days (Dec 24 and Dec 31), the Wingtip gap and the full schedule, including your Dec 28-29 time off from (a).
+
+
+8. PEOPLE CARD
+--------------
+Open its People card in Teams: AI agent, its own email address, and you as its manager.
+It shows this notice: "Any files or chats you share can be summarized and included in the agent's responses to any user, even users without permissions to the files or chats and regardless of sensitivity label."
+Give it team information, not private files.

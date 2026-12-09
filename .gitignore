@@ -1,0 +1,6 @@
+# Keep the webinar deck (internal speaker notes) and local tooling out of the public repo
+*.pptx
+.claude/
+Thumbs.db
+desktop.ini
+.DS_Store

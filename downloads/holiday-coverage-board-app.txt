@@ -1,0 +1,83 @@
+HOLIDAY COVERAGE BOARD: an app built from a prompt
+==================================================
+Part 2 of the Coverage Desk kit. Walkthrough with clips: https://sravaniseethi.github.io/coverage-desk/
+
+Where: Copilot Studio > Home > App
+Data:  a SharePoint list called "Team Time Off" (create it from team-time-off.csv in this folder)
+
+
+1. CREATE THE SHAREPOINT LIST
+-----------------------------
+On your team's SharePoint site: New > List > From CSV, upload team-time-off.csv, and name the list "Team Time Off".
+Check the column types before you create it:
+
+  Person          Text
+  Role            Text
+  Start date      Date
+  End date        Date
+  Covered by      Text
+  Responsibility  Text
+  Status          Choice: Covered, Needs cover
+
+Diego is out Dec 28-29 in this file. Swap in your own name if you like (the clips show mine there).
+
+
+2. BUILD PROMPT (paste, then send)
+----------------------------------
+Create an app called "Holiday Coverage Board" for our Customer Success team lead. Connect it to the SharePoint list "Team Time Off" on our Customer Success site.
+Include:
+- KPI tiles at the top: people out over the break, busiest day, and responsibilities that need cover.
+- A calendar grid with one column for each weekday from Mon Dec 21 to Fri Jan 1, showing the names of everyone out that day.
+- Below it, a table with Person, Start date, End date, Covered by, Responsibility and Status, with a filter by person and a "Needs cover" toggle.
+- Selecting a row opens a side panel where I can set who covers it.
+Use a clean, light layout with large, readable text.
+
+If it asks follow-up questions, answer in one line:
+- Weekdays only, Dec 21 to Jan 1.
+- Everyone on the team can view it. The team lead edits coverage.
+
+Check: tiles show 8 people out, busiest days Thu Dec 24 and Thu Dec 31, and 1 responsibility that needs cover.
+The build took about 9 minutes for us.
+
+
+3. FIX THE GAP (in the preview)
+-------------------------------
+Turn on "Needs cover", open Aisha's entry, pick a teammate who's in that day (we picked Mei Chen), then save.
+Check: the tile changes to 0, and the SharePoint list updates.
+
+
+4. ONE SMALL CHANGE
+-------------------
+Highlight any day in the calendar in red when three or more people are out.
+
+Check: Dec 24 (Alex, Jordan, Hannah) and Dec 31 (Priya, Samuel, Aisha) turn red. Every other day has two or fewer people out.
+
+
+5. MAKE IT YOURS (optional, one at a time)
+------------------------------------------
+Make it festive for the holidays, with warm reds and greens. Keep the text large and readable.
+
+Add light, dark and high contrast modes, with a toggle in the header.
+
+Add falling snowflakes to make it fun.
+
+Add a "Coverage gaps" banner at the top listing responsibilities with no one covering them.
+
+Make the calendar grid readable on a phone.
+
+Tip: while a change builds, open the app-name menu and look at Data and Connections to see the SharePoint list behind it.
+Running this live? A style change can take a minute or more, so keep a tab with the finished version open as a backup.
+
+
+6. PUBLISH AND SHARE
+--------------------
+Publish, review any validation messages, then confirm.
+Share with your team (a person, or a Microsoft 365 or security group).
+People you share with still need access to the SharePoint list. Sharing the app doesn't give them access to the data.
+
+
+7. SEE IT IN THE MICROSOFT 365 ADMIN CENTER
+-------------------------------------------
+Apps > All apps > Managed apps. Find Holiday Coverage Board to see its owner, status, location and environment group.
+Open it for Details, Usage, Monitor (alert rules) and Connectors (SharePoint).
+It took a few minutes to show up for us after publishing.

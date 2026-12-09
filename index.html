@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coverage Desk: build a holiday coverage agent and app</title>
+<meta name="description" content="Build Coverage Desk, a Copilot Studio agent with its own Microsoft 365 account, and a Holiday Coverage Board app from one prompt. Prompts to copy, sample data and a short clip of every step.">
+<meta name="theme-color" content="#b11f4b">
+<link rel="canonical" href="https://sravaniseethi.github.io/coverage-desk/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sravaniseethi.github.io/coverage-desk/">
+<meta property="og:title" content="Coverage Desk: build a holiday coverage agent and app">
+<meta property="og:description" content="Prompts to copy, sample data and a short clip of every step, from the AI at Work webinar on December 8, 2026.">
+<meta property="og:image" content="https://sravaniseethi.github.io/coverage-desk/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>&#10052;&#65039;</text></svg>">
+<script>
+  (() => {
+    let stored = null;
+    try { stored = localStorage.getItem("cd-theme"); } catch (e) {}
+    const theme =
+      stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  })();
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --cp-bg: #f7f4ef;
+  --cp-bg-elevated: #fcfbf8;
+  --cp-surface: #ffffff;
+  --cp-surface-soft: #f5f5f5;
+  --cp-border: #dedede;
+  --cp-border-strong: #919191;
+  --cp-text: #242424;
+  --cp-text-muted: #5c5c5c;
+  --cp-text-soft: #6f6f6f;
+  --cp-accent: #b11f4b;
+  --cp-accent-hover: #9a1a41;
+  --cp-accent-soft: rgba(177, 31, 75, 0.08);
+  --cp-accent-fg: #ffffff;
+  --cp-success: #16a34a;
+  --cp-danger: #dc2626;
+  --cp-warning: #f59e0b;
+  --cp-link: #0078d4;
+  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+  --cp-overlay: rgba(255, 255, 255, 0.8);
+  --cp-panel: rgba(255, 255, 255, 0.86);
+  --cp-panel-strong: rgba(255, 255, 255, 0.96);
+  --cp-sheen: rgba(255, 255, 255, 0.55);
+  --cp-highlight: rgba(177, 31, 75, 0.12);
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --cp-bg: #3d3b3a;
+  --cp-bg-elevated: #343231;
+  --cp-surface: #292929;
+  --cp-surface-soft: #2e2e2e;
+  --cp-border: #474747;
+  --cp-border-strong: #5f5f5f;
+  --cp-text: #dedede;
+  --cp-text-muted: #919191;
+  --cp-text-soft: #b0b0b0;
+  --cp-accent: #fd8ea1;
+  --cp-accent-hover: #fb7b91;
+  --cp-accent-soft: rgba(253, 142, 161, 0.14);
+  --cp-accent-fg: #1a1a1a;
+  --cp-success: #4ade80;
+  --cp-danger: #f87171;
+  --cp-warning: #fbbf24;
+  --cp-link: #4da6ff;
+  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+  --cp-overlay: rgba(41, 41, 41, 0.88);
+  --cp-panel: rgba(41, 41, 41, 0.72);
+  --cp-panel-strong: rgba(41, 41, 41, 0.96);
+  --cp-sheen: rgba(255, 255, 255, 0.04);
+  --cp-highlight: rgba(253, 142, 161, 0.12);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--cp-bg);
+  color: var(--cp-text);
+  font-family: "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+a { color: var(--cp-link); }
+a:hover { text-decoration-thickness: 2px; }
+code, pre, kbd { font-family: Consolas, "Courier New", Courier, monospace; }
+:focus-visible { outline: 3px solid var(--cp-accent); outline-offset: 2px; border-radius: 6px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+#snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+#snow.front { z-index: 60; }
+.wrap { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+/* Top bar */
+.topbar { position: sticky; top: 0; z-index: 50; background: var(--cp-panel-strong); border-bottom: 1px solid var(--cp-border); backdrop-filter: blur(6px); }
+.topbar .wrap { display: flex; align-items: center; gap: 20px; height: 60px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; color: var(--cp-text); text-decoration: none; }
+.brand svg { width: 26px; height: 26px; color: var(--cp-accent); }
+.topnav { display: flex; gap: 4px; margin-left: 8px; flex: 1; }
+.topnav a { color: var(--cp-text-muted); text-decoration: none; font-size: 14px; padding: 6px 10px; border-radius: 0.625rem; }
+.topnav a:hover { background: var(--cp-accent-soft); color: var(--cp-text); }
+.toggles { display: flex; gap: 8px; }
+.tbtn { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 14px; color: var(--cp-text); background: var(--cp-surface); border: 1px solid var(--cp-border); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.tbtn:hover { border-color: var(--cp-border-strong); }
+.tbtn[aria-pressed="true"] { background: var(--cp-accent-soft); border-color: var(--cp-accent); }
+.tbtn svg { width: 16px; height: 16px; }
+@media (max-width: 860px) { .topnav { display: none; } .topbar .wrap { justify-content: space-between; } }
+
+/* String of lights */
+.lights { position: relative; z-index: 1; height: 26px; overflow: hidden; }
+.lights .wire { position: absolute; left: 0; right: 0; top: 4px; height: 14px; border-bottom: 2px solid var(--cp-border-strong); border-radius: 0 0 50% 50% / 0 0 100% 100%; opacity: .5; }
+.lights ul { list-style: none; margin: 0; padding: 0 12px; display: flex; justify-content: space-between; position: relative; top: 10px; }
+.lights li { width: 9px; height: 14px; border-radius: 50% 50% 45% 45%; background: var(--cp-accent); box-shadow: 0 0 8px 1px color-mix(in srgb, var(--cp-accent) 60%, transparent); animation: twinkle 2.6s ease-in-out infinite; }
+.lights li:nth-child(4n+2) { background: var(--cp-success); box-shadow: 0 0 8px 1px color-mix(in srgb, var(--cp-success) 60%, transparent); animation-delay: .6s; }
+.lights li:nth-child(4n+3) { background: var(--cp-warning); box-shadow: 0 0 8px 1px color-mix(in srgb, var(--cp-warning) 60%, transparent); animation-delay: 1.2s; }
+.lights li:nth-child(4n) { background: var(--cp-link); box-shadow: 0 0 8px 1px color-mix(in srgb, var(--cp-link) 60%, transparent); animation-delay: 1.8s; }
+@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .lights li { animation: none; } }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 48px; align-items: center; padding: 40px 0 56px; }
+@media (max-width: 960px) { .hero { grid-template-columns: 1fr; gap: 32px; } }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--cp-accent); background: var(--cp-accent-soft); border: 1px solid var(--cp-highlight); border-radius: 999px; padding: 4px 12px; }
+h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.08; letter-spacing: -0.02em; margin: 18px 0 16px; font-weight: 700; }
+h1 em { font-style: normal; color: var(--cp-accent); }
+.lead { font-size: 18px; color: var(--cp-text-muted); margin: 0 0 26px; max-width: 58ch; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-weight: 600; font-size: 15px; text-decoration: none; cursor: pointer; border-radius: 0.625rem; padding: 11px 18px; border: 1px solid var(--cp-accent); background: var(--cp-accent); color: var(--cp-accent-fg); }
+.btn:hover { background: var(--cp-accent-hover); border-color: var(--cp-accent-hover); }
+.btn.ghost { background: var(--cp-surface); color: var(--cp-text); border-color: var(--cp-border); }
+.btn.ghost:hover { border-color: var(--cp-border-strong); background: var(--cp-surface); }
+.btn svg { width: 18px; height: 18px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--cp-text-soft); font-size: 14px; padding: 0; margin: 0; list-style: none; }
+.meta li::before { content: "\2744"; color: var(--cp-accent); margin-right: 6px; }
+
+/* Mini board (hero) */
+.board { background: var(--cp-surface); border: 1px solid var(--cp-border); border-radius: 16px; box-shadow: var(--cp-shadow); padding: 20px; }
+.board-head { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--cp-border); margin-bottom: 16px; }
+.app-icon { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: var(--cp-accent); color: var(--cp-accent-fg); font-size: 19px; }
+.board-head b { display: block; font-size: 16px; }
+.board-head small { color: var(--cp-text-soft); font-size: 13px; }
+.board-label { font-weight: 700; font-size: 15px; margin: 0 0 10px; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.tile { border: 1px solid var(--cp-border); border-radius: 12px; padding: 12px; background: var(--cp-bg-elevated); min-height: 104px; }
+.tile small { display: block; color: var(--cp-text-muted); font-size: 12.5px; line-height: 1.3; }
+.tile b { display: block; font-size: 30px; line-height: 1.1; margin: 6px 0 2px; }
+.tile b.sm { font-size: 17px; line-height: 1.2; margin: 8px 0 4px; }
+.tile.gap { border-color: var(--cp-warning); box-shadow: inset 4px 0 0 var(--cp-warning); }
+.tile.ok { border-color: var(--cp-success); box-shadow: inset 4px 0 0 var(--cp-success); }
+.gap-row { display: flex; align-items: center; gap: 14px; margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--cp-accent-soft); border: 1px dashed var(--cp-accent); font-size: 14.5px; }
+.gap-row.ok { background: color-mix(in srgb, var(--cp-success) 10%, transparent); border-color: var(--cp-success); }
+.gap-row p { margin: 0; flex: 1; }
+.gap-row .btn { padding: 8px 14px; font-size: 14px; white-space: nowrap; }
+.board-foot { margin: 12px 2px 0; font-size: 12.5px; color: var(--cp-text-soft); }
+@media (max-width: 520px) { .tiles { grid-template-columns: 1fr 1fr; } .tile:last-child { grid-column: span 2; } .gap-row { flex-direction: column; align-items: flex-start; } }
+
+/* Sections */
+section.block { padding: 44px 0 12px; }
+.kicker { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--cp-accent); margin: 0 0 6px; }
+h2 { font-size: clamp(26px, 3.2vw, 34px); line-height: 1.15; margin: 0 0 10px; letter-spacing: -0.01em; }
+.sub { color: var(--cp-text-muted); margin: 0 0 26px; max-width: 70ch; font-size: 17px; }
+.card { background: var(--cp-surface); border: 1px solid var(--cp-border); border-radius: 16px; box-shadow: 0 0 2px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.14); padding: 22px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 820px) { .grid2 { grid-template-columns: 1fr; } }
+
+.build-card { position: relative; overflow: hidden; }
+.build-card .tag { display: inline-block; font-size: 12.5px; font-weight: 700; color: var(--cp-accent); background: var(--cp-accent-soft); border-radius: 999px; padding: 3px 10px; }
+.build-card h3 { font-size: 22px; margin: 10px 0 6px; }
+.build-card p { color: var(--cp-text-muted); margin: 0 0 14px; }
+.build-card .foot { font-size: 14px; color: var(--cp-text-soft); border-top: 1px solid var(--cp-border); padding-top: 12px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.build-card .foot a { font-weight: 600; text-decoration: none; }
+.note { font-size: 14.5px; color: var(--cp-text-muted); margin: 16px 2px 0; }
+
+.req h3 { font-size: 18px; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+.req ul { margin: 0; padding: 0; list-style: none; }
+.req li { position: relative; padding: 7px 0 7px 28px; border-top: 1px solid var(--cp-border); font-size: 15px; }
+.req li:first-child { border-top: 0; }
+.req li::before { content: ""; position: absolute; left: 2px; top: 12px; width: 14px; height: 14px; border-radius: 4px; border: 2px solid var(--cp-accent); }
+.req .more { margin: 12px 0 0; font-size: 14px; }
+
+/* Team calendar */
+.cal-wrap { overflow-x: auto; }
+.cal { min-width: 760px; }
+.week { display: grid; grid-template-columns: 92px repeat(5, 1fr); gap: 8px; margin-bottom: 8px; }
+.week-label b { display: block; font-size: 15px; color: var(--cp-text); text-transform: none; letter-spacing: 0; }
+.week-label { font-size: 12.5px; font-weight: 700; color: var(--cp-text-soft); text-transform: uppercase; letter-spacing: .06em; padding-top: 10px; }
+.day { border: 1px solid var(--cp-border); border-radius: 12px; background: var(--cp-bg-elevated); padding: 10px; min-height: 128px; }
+.day.busy { border-color: var(--cp-accent); background: var(--cp-accent-soft); }
+.day-h { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; margin-bottom: 8px; }
+.day-h span { font-size: 12.5px; color: var(--cp-text-soft); }
+.day-h b { font-size: 15px; }
+.day-h .badge, .badge { font-size: 11.5px; font-weight: 700; color: var(--cp-accent-fg); background: var(--cp-accent); border-radius: 999px; padding: 1px 8px; white-space: nowrap; }
+.chip { display: block; font-size: 13px; line-height: 1.25; border-radius: 8px; padding: 5px 8px; margin-top: 5px; background: var(--cp-surface); border: 1px solid var(--cp-border); }
+.chip small { display: block; color: var(--cp-text-soft); font-size: 11.5px; }
+.chip.needs { border: 1px dashed var(--cp-accent); background: var(--cp-surface); }
+.chip.needs small { color: var(--cp-accent); font-weight: 600; }
+.chip.fixed { border-color: var(--cp-success); }
+.chip.fixed small { color: var(--cp-success); font-weight: 600; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13.5px; color: var(--cp-text-muted); margin: 12px 0 0; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 14px; height: 14px; border-radius: 4px; display: inline-block; border: 1px solid var(--cp-border); background: var(--cp-surface); }
+.sw.busy { background: var(--cp-accent-soft); border-color: var(--cp-accent); }
+.sw.needs { border: 1px dashed var(--cp-accent); }
+
+details.data { margin-top: 16px; }
+details.data summary { cursor: pointer; font-weight: 600; font-size: 15px; padding: 8px 0; }
+.tbl-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--cp-border); white-space: nowrap; }
+th { color: var(--cp-text-muted); font-weight: 600; font-size: 13px; }
+td.needs { color: var(--cp-accent); font-weight: 600; }
+
+/* Downloads */
+.downloads { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin-top: 22px; }
+.dl { display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: var(--cp-text); background: var(--cp-surface); border: 1px solid var(--cp-border); border-radius: 14px; padding: 14px 16px; transition: border-color .15s, transform .15s; }
+.dl:hover { border-color: var(--cp-accent); transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { .dl, .dl:hover { transition: none; transform: none; } }
+.dl .ext { align-self: flex-start; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; color: var(--cp-accent); background: var(--cp-accent-soft); border-radius: 6px; padding: 2px 7px; }
+.dl b { font-size: 15px; word-break: break-word; }
+.dl span { font-size: 13.5px; color: var(--cp-text-muted); }
+.dl.all { border-color: var(--cp-accent); background: var(--cp-accent-soft); }
+
+/* Parts and steps */
+.part-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.part-head .sub { margin-bottom: 0; }
+.part-progress { font-size: 14px; color: var(--cp-text-muted); background: var(--cp-surface); border: 1px solid var(--cp-border); border-radius: 999px; padding: 5px 12px; }
+.step { background: var(--cp-surface); border: 1px solid var(--cp-border); border-radius: 16px; box-shadow: 0 0 2px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.14); padding: 22px; margin-bottom: 16px; }
+.step.is-done { border-color: var(--cp-success); }
+.step-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.num { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: var(--cp-accent); color: var(--cp-accent-fg); }
+.step.is-done .num { background: var(--cp-success); }
+.step-head h3 { font-size: 20px; margin: 0; flex: 1; }
+.done { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--cp-text-muted); cursor: pointer; border: 1px solid var(--cp-border); border-radius: 999px; padding: 5px 12px 5px 9px; user-select: none; }
+.done:hover { border-color: var(--cp-border-strong); }
+.done input { width: 17px; height: 17px; accent-color: var(--cp-success); margin: 0; cursor: pointer; }
+.step-body { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+.step-body.solo { grid-template-columns: 1fr; }
+@media (max-width: 920px) { .step-body { grid-template-columns: 1fr; } }
+.step-text > p { margin: 0 0 12px; }
+.step-text > p:last-child { margin-bottom: 0; }
+.step-text ol, .step-text ul { margin: 0 0 12px; padding-left: 22px; }
+.step-text li { margin: 4px 0; }
+
+.kv { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 12px; border: 1px solid var(--cp-border); border-radius: 12px; padding: 6px 6px 6px 14px; margin: 0 0 8px; background: var(--cp-bg-elevated); }
+.kv .k { font-size: 13px; color: var(--cp-text-muted); min-width: 66px; }
+.kv code { font-size: 14.5px; color: var(--cp-text); overflow-wrap: anywhere; }
+.kv.p code { font-family: "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 15px; }
+
+.copy { border: 1px solid var(--cp-border); border-radius: 12px; margin: 0 0 12px; background: var(--cp-bg-elevated); overflow: hidden; }
+.copy-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 6px 6px 14px; border-bottom: 1px solid var(--cp-border); background: var(--cp-surface-soft); }
+.copy-h span { font-size: 13px; font-weight: 600; color: var(--cp-text-muted); }
+.copy pre { margin: 0; padding: 12px 14px; white-space: pre-wrap; word-wrap: break-word; font-size: 13.5px; line-height: 1.55; color: var(--cp-text); max-height: 340px; overflow: auto; }
+.copy.prompt pre { font-family: "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 15px; }
+.mention { font-family: "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif; color: var(--cp-link); font-weight: 600; background: color-mix(in srgb, var(--cp-link) 12%, transparent); border-radius: 4px; padding: 0 3px; }
+.cbtn { flex: none; display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 13px; font-weight: 600; color: var(--cp-text); background: var(--cp-surface); border: 1px solid var(--cp-border); border-radius: 8px; padding: 5px 10px; cursor: pointer; }
+.cbtn:hover { border-color: var(--cp-accent); color: var(--cp-accent); }
+.cbtn.copied { border-color: var(--cp-success); color: var(--cp-success); }
+.cbtn svg { width: 15px; height: 15px; }
+
+.check, .heads, .tip { border-radius: 12px; padding: 11px 14px 11px 42px; margin: 0 0 12px; position: relative; font-size: 15px; }
+.check::before, .heads::before, .tip::before { position: absolute; left: 13px; top: 10px; font-size: 16px; line-height: 1.4; }
+.check { background: color-mix(in srgb, var(--cp-success) 10%, transparent); border: 1px solid color-mix(in srgb, var(--cp-success) 45%, transparent); }
+.check::before { content: "\2713"; color: var(--cp-success); font-weight: 700; }
+.heads { background: color-mix(in srgb, var(--cp-warning) 12%, transparent); border: 1px solid color-mix(in srgb, var(--cp-warning) 55%, transparent); }
+.heads::before { content: "!"; color: var(--cp-text); font-weight: 800; left: 18px; }
+.tip { background: var(--cp-surface-soft); border: 1px solid var(--cp-border); }
+.tip::before { content: "\2744"; color: var(--cp-accent); }
+
+figure.clip { margin: 0; }
+.vid { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--cp-border); background: var(--cp-surface-soft); aspect-ratio: 16 / 9; }
+.vid video { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--cp-surface-soft); }
+figure.clip figcaption { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--cp-text-soft); padding: 8px 2px 0; }
+figure.clip figcaption b { color: var(--cp-text-muted); font-weight: 600; }
+
+.side-panel { border: 1px dashed var(--cp-border-strong); border-radius: 12px; padding: 18px; background: var(--cp-bg-elevated); }
+.side-panel h4 { margin: 0 0 10px; font-size: 15px; }
+.side-panel table td, .side-panel table th { padding: 7px 8px; }
+.snow-demo { text-align: center; padding: 26px 18px; }
+.snow-demo .big { font-size: 44px; line-height: 1; display: block; margin-bottom: 10px; }
+.snow-demo p { color: var(--cp-text-muted); margin: 0 0 14px; }
+
+/* Good to know */
+.gtk { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.gtk .card { padding: 18px 20px; }
+.gtk h3 { font-size: 16.5px; margin: 0 0 6px; }
+.gtk p { margin: 0; font-size: 15px; color: var(--cp-text-muted); }
+.gtk .src { display: block; margin-top: 8px; font-size: 13px; }
+.links { columns: 2; column-gap: 32px; padding: 0; margin: 0; list-style: none; }
+@media (max-width: 720px) { .links { columns: 1; } }
+.links li { break-inside: avoid; padding: 9px 0; border-bottom: 1px solid var(--cp-border); }
+.links a { font-weight: 600; text-decoration: none; }
+.links a:hover { text-decoration: underline; }
+.links span { display: block; font-size: 13.5px; color: var(--cp-text-soft); }
+
+footer { position: relative; z-index: 1; margin-top: 56px; border-top: 1px solid var(--cp-border); background: var(--cp-bg-elevated); }
+footer .wrap { padding-top: 26px; padding-bottom: 96px; font-size: 14px; color: var(--cp-text-muted); }
+footer p { margin: 0 0 8px; max-width: 80ch; }
+
+/* Progress dock and toast */
+.dock { position: fixed; right: 18px; bottom: 18px; z-index: 55; display: flex; align-items: center; gap: 12px; background: var(--cp-panel-strong); border: 1px solid var(--cp-border); border-radius: 999px; box-shadow: var(--cp-shadow); padding: 8px 10px 8px 16px; font-size: 14px; }
+.dock .bar { width: 120px; height: 8px; border-radius: 999px; background: var(--cp-surface-soft); border: 1px solid var(--cp-border); overflow: hidden; }
+.dock .fill { height: 100%; width: 0; background: var(--cp-success); transition: width .3s; }
+.dock button { font: inherit; font-size: 13px; color: var(--cp-text-muted); background: none; border: 0; cursor: pointer; padding: 4px 8px; border-radius: 999px; }
+.dock button:hover { color: var(--cp-text); background: var(--cp-surface-soft); }
+@media (max-width: 560px) { .dock .bar { width: 64px; } .dock { left: 12px; right: 12px; bottom: 12px; justify-content: space-between; } }
+.toast { position: fixed; left: 50%; bottom: 80px; transform: translateX(-50%) translateY(20px); z-index: 70; background: var(--cp-text); color: var(--cp-bg); border-radius: 12px; padding: 12px 18px; font-size: 15px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; max-width: calc(100% - 32px); text-align: center; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* GitHub link */
+.gh { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--cp-text); text-decoration: none; border: 1px solid var(--cp-border); background: var(--cp-surface); border-radius: 999px; padding: 6px 12px; }
+.gh:hover { border-color: var(--cp-border-strong); }
+.gh svg { width: 16px; height: 16px; }
+@media (max-width: 520px) { .gh span, .tbtn span { display: none; } }
+
+/* Demo reel */
+.reel { display: grid; grid-template-columns: 1fr 330px; gap: 0; background: var(--cp-surface); border: 1px solid var(--cp-border); border-radius: 18px; box-shadow: var(--cp-shadow); overflow: hidden; }
+@media (max-width: 960px) { .reel { grid-template-columns: 1fr; } }
+.reel-stage { background: var(--cp-surface); display: flex; flex-direction: column; }
+.reel-stage video { width: 100%; aspect-ratio: 16 / 9; display: block; background: #111; }
+.reel-now { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 18px; background: var(--cp-surface); border-top: 1px solid var(--cp-border); }
+.reel-now .pill { font-size: 12px; font-weight: 700; color: var(--cp-accent); background: var(--cp-accent-soft); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+.reel-now b { font-size: 16px; flex: 1; min-width: 160px; }
+.reel-now a { font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.reel-say { margin: 0; padding: 0 18px 16px; background: var(--cp-surface); color: var(--cp-text-muted); font-size: 15px; font-style: italic; }
+.reel-say::before { content: "\201C"; } .reel-say::after { content: "\201D"; }
+.reel-list { position: relative; list-style: none; margin: 0; padding: 8px; max-height: 560px; overflow-y: auto; border-left: 1px solid var(--cp-border); background: var(--cp-bg-elevated); }
+@media (max-width: 960px) { .reel-list { border-left: 0; border-top: 1px solid var(--cp-border); max-height: 360px; } }
+.reel-list .grp { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--cp-text-soft); padding: 10px 10px 4px; }
+.reel-list button { width: 100%; display: grid; grid-template-columns: 72px 1fr; gap: 10px; align-items: center; text-align: left; font: inherit; color: var(--cp-text); background: none; border: 1px solid transparent; border-radius: 10px; padding: 6px; cursor: pointer; }
+.reel-list button:hover { background: var(--cp-surface); border-color: var(--cp-border); }
+.reel-list button[aria-current="true"] { background: var(--cp-accent-soft); border-color: var(--cp-accent); }
+.reel-list img { width: 72px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; border: 1px solid var(--cp-border); display: block; }
+.reel-list span { font-size: 14px; line-height: 1.3; }
+.reel-list small { display: block; font-size: 12px; color: var(--cp-text-soft); }
+.reel-opts { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--cp-text-muted); padding: 10px 10px 4px; }
+.reel-opts input { accent-color: var(--cp-accent); }
+
+/* Admin note */
+.admin { margin-top: 18px; }
+.admin summary { cursor: pointer; font-weight: 600; font-size: 15.5px; padding: 4px 0; }
+.admin .copy { margin-top: 12px; }
+
+/* Four ways to build */
+.doors { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+@media (max-width: 1020px) { .doors { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .doors { grid-template-columns: 1fr; } }
+.door { position: relative; display: flex; flex-direction: column; gap: 8px; background: var(--cp-surface); border: 1px solid var(--cp-border); border-radius: 16px; padding: 18px; }
+.door.here { border-color: var(--cp-accent); box-shadow: 0 0 0 3px var(--cp-accent-soft); }
+.door .here-tag { position: absolute; top: -11px; right: 14px; font-size: 11.5px; font-weight: 700; color: var(--cp-accent-fg); background: var(--cp-accent); border-radius: 999px; padding: 2px 10px; }
+.door h3 { font-size: 17px; margin: 0; }
+.door .sub2 { font-size: 13.5px; color: var(--cp-accent); font-weight: 600; margin: -4px 0 0; }
+.door dl { margin: 0; display: grid; gap: 6px; font-size: 14px; }
+.door dt { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; color: var(--cp-text-soft); }
+.door dd { margin: 0; color: var(--cp-text-muted); }
+.door a { margin-top: auto; font-size: 14px; font-weight: 600; text-decoration: none; padding-top: 6px; }
+
+/* Takeaways */
+.takeaways { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+@media (max-width: 820px) { .takeaways { grid-template-columns: 1fr; } }
+.takeaway { display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px; border-radius: 16px; background: var(--cp-accent-soft); border: 1px solid var(--cp-highlight); }
+.takeaway .ico { flex: none; font-size: 26px; line-height: 1; }
+.takeaway p { margin: 0; font-size: 16.5px; }
+</style>
+</head>
+<body id="top">
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Coverage Desk, back to top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5M3.2 10.3l3.4-.9-.9-3.4M20.8 13.7l-3.4.9.9 3.4M5.7 18l.9-3.4-3.4-.9M18.3 6l-.9 3.4 3.4.9"/></svg>
+      Coverage Desk
+    </a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#demo">Demo</a>
+      <a href="#before">Setup</a>
+      <a href="#part-1">Part 1: Agent</a>
+      <a href="#part-2">Part 2: App</a>
+      <a href="#good-to-know">Good to know</a>
+    </nav>
+    <div class="toggles">
+      <a class="gh" href="https://github.com/SravaniSeethi/coverage-desk" target="_blank" rel="noopener" aria-label="View the repo on GitHub">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span>GitHub</span>
+      </a>
+      <button class="tbtn" id="snowBtn" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/></svg>
+        <span>Snow</span>
+      </button>
+      <button class="tbtn" id="themeBtn" type="button" aria-label="Switch to dark mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="themeIcon" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <span id="themeLabel">Dark</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="lights" aria-hidden="true"><div class="wire"></div><ul id="bulbs"></ul></div>
+
+<main>
+<div class="wrap">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div>
+      <span class="eyebrow">From the AI at Work webinar &middot; December 8, 2026</span>
+      <h1 id="hero-title">Who's covering for whom <em>over the holidays?</em></h1>
+      <p class="lead">Every team has this question in December. In the webinar I gave the job to Coverage Desk, an agent with its own Microsoft&nbsp;365 account, then built the team lead an app from one prompt. Here's everything you need to build both: the prompts, the sample data, and a short clip of every step.</p>
+      <div class="cta">
+        <a class="btn" href="#part-1">Start with the agent
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+        <a class="btn ghost" href="#demo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor"/></svg>
+          Watch the demo</a>
+        <a class="btn ghost" href="downloads/coverage-desk-kit.zip" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+          Download the kit</a>
+      </div>
+      <ul class="meta">
+        <li>2 builds</li><li>14 steps</li><li>12 clips, about 6 minutes</li><li>Fictional sample data</li>
+      </ul>
+    </div>
+
+    <div class="board" aria-label="Mini preview of the Holiday Coverage Board">
+      <div class="board-head">
+        <span class="app-icon" aria-hidden="true">&#128197;</span>
+        <div><b>Holiday Coverage Board</b><small>Customer Success &middot; Mon Dec 21 &ndash; Fri Jan 1</small></div>
+      </div>
+      <p class="board-label">Break at a glance</p>
+      <div class="tiles">
+        <div class="tile"><small>People out over the break</small><b>8</b><small>time-off entries</small></div>
+        <div class="tile"><small>Busiest days</small><b class="sm">Thu Dec 24<br>Thu Dec 31</b><small>3 people out</small></div>
+        <div class="tile gap" id="gapTile"><small>Responsibilities that need cover</small><b id="gapNum">1</b><small id="gapText">Status: Needs cover</small></div>
+      </div>
+      <div class="gap-row" id="gapRow">
+        <p id="gapMsg">Aisha is out Thu Dec 31, and nobody is covering the <b>Wingtip support queue</b>.</p>
+        <button class="btn" id="coverBtn" type="button">Ask Mei to cover</button>
+      </div>
+      <p class="board-foot">Try it. This is what your app will catch in Part 2.</p>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="build-title" style="padding-top:8px">
+    <p class="kicker">What you'll build</p>
+    <h2 id="build-title">One agent, one app, same team</h2>
+    <p class="sub">Each part works on its own. If agent accounts aren't turned on for you yet, start with Part 2.</p>
+    <div class="grid2">
+      <div class="card build-card">
+        <span class="tag">Part 1 &middot; Agent</span>
+        <h3>Coverage Desk</h3>
+        <p>An agent with its own account: a name, an email address, a job title, and a manager (you). People @mention it in Teams to log time off and ask who's out. It flags gaps and emails a summary from its own mailbox.</p>
+        <div class="foot"><span>7 steps &middot; Copilot Studio, Teams, Outlook</span><a href="#part-1">Go to Part 1 &rarr;</a></div>
+      </div>
+      <div class="card build-card">
+        <span class="tag">Part 2 &middot; App</span>
+        <h3>Holiday Coverage Board</h3>
+        <p>An app built from one prompt in Copilot Studio and connected to a SharePoint list. Summary tiles, a calendar of who's out, and a table where the team lead assigns cover. IT can see it in the Microsoft&nbsp;365 admin center.</p>
+        <div class="foot"><span>7 steps &middot; Copilot Studio, SharePoint, admin center</span><a href="#part-2">Go to Part 2 &rarr;</a></div>
+      </div>
+    </div>
+    <div class="takeaways">
+      <div class="takeaway"><span class="ico" aria-hidden="true">&#129309;</span><p><b>An agent with its own account works for your team, as itself.</b> It has a mailbox, a Teams presence and a manager, and what it does is attributed to it.</p></div>
+      <div class="takeaway"><span class="ico" aria-hidden="true">&#128736;&#65039;</span><p><b>The person closest to the problem can build the app.</b> One prompt, real data from SharePoint, and IT can see and manage it.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="demo" aria-labelledby="demo-title">
+    <p class="kicker">Watch the demo</p>
+    <h2 id="demo-title">The whole thing in about six minutes</h2>
+    <p class="sub">The same 12 clips I played in the webinar, in order. They're silent, so each one comes with a line on what you're seeing. Every clip also appears next to its step below.</p>
+    <div class="reel" id="reel">
+      <div class="reel-stage">
+        <video id="reelVideo" controls muted playsinline preload="metadata" aria-label="Demo clip"></video>
+        <div class="reel-now"><span class="pill" id="reelPill">Clip 1 of 12</span><b id="reelTitle">Meet Coverage Desk</b><a id="reelJump" href="#part-1">Go to this step &rarr;</a></div>
+        <p class="reel-say" id="reelSay"></p>
+      </div>
+      <div>
+        <label class="reel-opts"><input type="checkbox" id="reelAuto" checked> Play the next clip automatically</label>
+        <ol class="reel-list" id="reelList" aria-label="Demo clips"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="before" aria-labelledby="before-title">
+    <p class="kicker">Before you start</p>
+    <h2 id="before-title">What you need</h2>
+    <div class="grid2">
+      <div class="card req">
+        <h3>For Part 1, the agent</h3>
+        <ul>
+          <li>Your tenant is enrolled in the <a href="https://learn.microsoft.com/en-us/microsoft-365/admin/manage/get-started-frontier" target="_blank" rel="noopener">Frontier program</a>, with Microsoft&nbsp;365 Frontier for AI Teammates licenses free. The agent uses one when you publish.</li>
+          <li>A maker license: Microsoft&nbsp;365 E5 with the Agent&nbsp;365 add-on, or Microsoft&nbsp;365 E7.</li>
+          <li>An environment on the <a href="https://learn.microsoft.com/en-us/power-platform/admin/early-release" target="_blank" rel="noopener">early release cycle</a>, with agent accounts turned on by your admin (two steps, below).</li>
+          <li><a href="https://copilotstudio.preview.microsoft.com/" target="_blank" rel="noopener">Copilot Studio Preview</a>, where the <b>Agent account</b> button lives.</li>
+          <li>A team in Microsoft Teams that you can add the agent to.</li>
+        </ul>
+        <p class="more"><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-agent-account#prerequisites" target="_blank" rel="noopener">Full prerequisites on Microsoft Learn</a></p>
+      </div>
+      <div class="card req">
+        <h3>For Part 2, the app</h3>
+        <ul>
+          <li>Access to Copilot Studio, with the <b>App</b> option on Home.</li>
+          <li>A SharePoint site where you can create a list.</li>
+          <li>To see the app the way IT does: access to <b>Apps &gt; All apps</b> in the Microsoft&nbsp;365 admin center, or an admin who can show you.</li>
+        </ul>
+        <p class="more"><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/apps-experience/apps-overview" target="_blank" rel="noopener">Apps in Copilot Studio on Microsoft Learn</a></p>
+      </div>
+    </div>
+    <details class="card admin">
+      <summary>Need your admin to turn on agent accounts? Send them this</summary>
+      <div class="copy prompt"><div class="copy-h"><span>Message to your admin</span><button class="cbtn" type="button" data-copy-from="admin-msg">Copy</button></div>
+<pre id="admin-msg">Hi! I'd like to try agent accounts in Copilot Studio (Frontier preview). Could you help with these two steps?
+
+1. Microsoft 365 admin center: go to All agents, filter by Agent template: Yes, select Copilot Studio (Frontier), then Activate. At the Users step, include me (or a group I'm in).
+
+2. Power Platform admin center: go to Copilot > Settings > Agent accounts, and turn it on for an environment on the early release cycle.
+
+It also needs our tenant enrolled in the Frontier program with a Microsoft 365 Frontier for AI Teammates license free, and a maker license for me (Microsoft 365 E5 with the Agent 365 add-on, or E7).
+
+Docs: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-agent-account#turn-on-agent-accounts
+
+Thanks!</pre></div>
+    </details>
+  </section>
+
+  <section class="block" id="team" aria-labelledby="team-title">
+    <p class="kicker">The sample data</p>
+    <h2 id="team-title">Meet the Customer Success team</h2>
+    <p class="sub">Eight people, ten working days. Two days have three people out, and one responsibility has nobody covering it. Those are the things your agent and app should catch.</p>
+    <div class="card">
+      <div class="cal-wrap"><div class="cal" id="cal" role="table" aria-label="Who's out each weekday, Dec 21 to Jan 1"></div></div>
+      <div class="legend">
+        <span><i class="sw"></i>Out that day, with who's covering</span>
+        <span><i class="sw busy"></i>Three or more people out</span>
+        <span><i class="sw needs"></i>Needs cover</span>
+      </div>
+      <details class="data">
+        <summary>See it as a table</summary>
+        <div class="tbl-wrap"><table id="dataTable"><caption class="sr-only">Team Time Off sample data</caption></table></div>
+      </details>
+    </div>
+
+    <div class="downloads">
+      <a class="dl" href="downloads/team-time-off.xlsx" download><span class="ext">XLSX</span><b>team-time-off.xlsx</b><span>Knowledge for the agent. Leaves Dec 28&ndash;29 open so you can add yourself in Teams.</span></a>
+      <a class="dl" href="downloads/team-time-off.csv" download><span class="ext">CSV</span><b>team-time-off.csv</b><span>For the SharePoint list behind the app. All eight people.</span></a>
+      <a class="dl" href="downloads/coverage-desk-agent.txt" download><span class="ext">TXT</span><b>coverage-desk-agent.txt</b><span>Everything for Part 1 in one file.</span></a>
+      <a class="dl" href="downloads/holiday-coverage-board-app.txt" download><span class="ext">TXT</span><b>holiday-coverage-board-app.txt</b><span>Everything for Part 2 in one file.</span></a>
+      <a class="dl all" href="downloads/coverage-desk-kit.zip" download><span class="ext">ZIP</span><b>coverage-desk-kit.zip</b><span>All four files above.</span></a>
+    </div>
+  </section>
+
+  <!-- PART 1 -->
+  <section class="block" id="part-1" aria-labelledby="p1-title">
+    <div class="part-head">
+      <div>
+        <p class="kicker">Part 1 &middot; Agent</p>
+        <h2 id="p1-title">Coverage Desk, an agent with its own account</h2>
+        <p class="sub">Built in Copilot Studio Preview, then put to work in Teams and Outlook.</p>
+      </div>
+      <span class="part-progress" data-part-progress="p1">0 of 7 done</span>
+    </div>
+
+    <article class="step" data-step="p1-1">
+      <div class="step-head"><span class="num">1</span><h3>Create the agent</h3><label class="done"><input type="checkbox"> Done</label></div>
+      <div class="step-body">
+        <div class="step-text">
+          <p>In Copilot Studio Preview, switch to your early release environment and create a new agent. Don't publish it yet.</p>
+          <div class="kv"><span class="k">Name</span><code>Coverage Desk</code><button class="cbtn" type="button" data-copy="Coverage Desk">Copy</button></div>
+          <div class="copy"><div class="copy-h"><span>Description</span><button class="cbtn" type="button" data-copy-from="p1-desc">Copy</button></div>
+<pre id="p1-desc">Keeps the Customer Success team's holiday coverage straight. Tracks who's out and who covers what from Dec 21 to Jan 1, flags gaps, and sends the team a coverage summary.</pre></div>
+          <div class="copy"><div class="copy-h"><span>Instructions</span><button class="cbtn" type="button" data-copy-from="p1-instr">Copy</button></div>
+<pre id="p1-instr">You are Coverage Desk, the holiday coverage coordinator for the Customer Success team. Your job is to make sure every customer responsibility has someone covering it while people are out between Dec 21 and Jan 1.
+
+Source of truth: the "Team Time Off" table in your knowledge (Person, Role, Start date, End date, Covered by, Responsibility, Status), plus any time off people tell you about in chat.
+
+When someone tells you about their time off:
+- Confirm their dates and who covers each responsibility in one short reply.
+- If they don't name someone to cover, ask who will.
+
+When someone asks who is out on a date or over a period:
+- List the people who are out and who covers their work.
+- Flag any responsibility that has no one covering it.
+- Flag any day when three or more people are out.
+
+When someone asks for a summary:
+- Send one email to the person who asked (and anyone they name) with three parts: days with three or more people out, responsibilities that need cover, and the full schedule as a short table (Person, Dates, Covered by, Responsibility).
+- Keep the text above the table under 120 words.
+
+Always:
+- Be brief and friendly. Refer to people by first name.
+- Never guess dates or coverage. If something is missing, ask.
+- Never share why someone is out.
+- Answer from the Team Time Off table plus whatever the person tells you in their message, and remember time off people tell you so you can include it later. Don't mention which messages you can or can't read.
+- Keep replies short enough to read on a phone.</pre></div>
+          <p>Under <b>Knowledge</b>, upload <a href="downloads/team-time-off.xlsx" download>team-time-off.xlsx</a>. We also turned off web search, so answers come only from the team's data.</p>
+          <p class="tip">Your team tracks time off somewhere else? Point the agent at that instead, such as a SharePoint list.</p>
+        </div>
+        <figure class="clip" data-clip="01-meet-coverage-desk" data-title="Meet Coverage Desk"></figure>
+      </div>
+    </article>
+
+    <article class="step" data-step="p1-2">
+      <div class="step-head"><span class="num">2</span><h3>Give it an account</h3><label class="done"><input type="checkbox"> Done</label></div>
+      <div class="step-body">
+        <div class="step-text">
+          <ol>
+            <li>Under the agent's name, select <b>Agent account</b>, then <b>Add account</b>.</li>
+            <li>Review what changes: memory turns on, and Work IQ works as the agent itself. Select <b>Continue</b>.</li>
+            <li>Fill in its identity, then select <b>Create account</b>.</li>
+          </ol>
+          <div class="kv"><span class="k">Name</span><code>Coverage Desk</code><button class="cbtn" type="button" data-copy="Coverage Desk">Copy</button></div>
+          <div class="kv"><span class="k">Email</span><code>coveragedesk</code><button class="cbtn" type="button" data-copy="coveragedesk">Copy</button></div>
+          <div class="kv"><span class="k">Job title</span><code>Holiday coverage coordinator</code><button class="cbtn" type="button" data-copy="Holiday coverage coordinator">Copy</button></div>
+          <p class="heads"><b>Pick the email now.</b> Your alias is its fixed prefix, the agent reports to you, and you can't change the address after you publish. Add the account before you publish for the first time.</p>
+        </div>
+        <figure class="clip" data-clip="02-give-it-an-account" data-title="Give it an account"></figure>
+      </div>
+    </article>
+
+    <article class="step" data-step="p1-3">
+      <div class="step-head"><span class="num">3</span><h3>Publish</h3><label class="done"><input type="checkbox"> Done</label></div>
+      <div class="step-body">
+        <div class="step-text">
+          <p>Select <b>Publish</b>. The account isn't active until you do.</p>
+          <p class="check"><b>Check:</b> "Your agent has been published successfully." It now has its own mailbox, a presence in Teams and an entry in your directory. It works as itself, not as you.</p>
+        </div>
+        <figure class="clip" data-clip="03-publish" data-title="Publish"></figure>
+      </div>
+    </article>
+
+    <article class="step" data-step="p1-4">
+      <div class="step-head"><span class="num">4</span><h3>Tell it your time off</h3><label class="done"><input type="checkbox"> Done</label></div>
+      <div class="step-body">
+        <div class="step-text">
+          <p>In Teams, add Coverage Desk to a team the same way you'd add a person. We used a private team called <b>Customer Success</b> with a <b>Holiday coverage</b> channel. Then post:</p>
+          <div class="copy prompt"><div class="copy-h"><span>Post in the channel</span><button class="cbtn" type="button" data-copy-from="p1-q1">Copy</button></div>
+<pre><span class="mention" aria-hidden="true">@Coverage Desk</span> <span id="p1-q1">I'm out Mon Dec 28 and Tue Dec 29. Hannah is covering Adventure Works onboarding.</span></pre></div>
+          <p class="tip">Type <b>@</b> and pick Coverage Desk so it's a real mention, then paste the rest. The Copy button leaves the mention out for that reason.</p>
+          <p class="check"><b>Check:</b> it replies in the thread, tagged AI agent, confirming your dates and who's covering. It also checks that Hannah isn't out herself.</p>
+        </div>
+        <figure class="clip" data-clip="04-tell-it-your-time-off" data-title="Tell it your time off"></figure>
+      </div>
+    </article>
+
+    <article class="step" data-step="p1-5">
+      <div class="step-head"><span class="num">5</span><h3>Ask about New Year's Eve</h3><label class="done"><input type="checkbox"> Done</label></div>
+      <div class="step-body">
+        <div class="step-text">
+          <p>Now ask the question every team lead has in December.</p>
+          <div class="copy prompt"><div class="copy-h"><span>Post in the channel</span><button class="cbtn" type="button" data-copy-from="p1-q2">Copy</button></div>
+<pre><span class="mention" aria-hidden="true">@Coverage Desk</span> <span id="p1-q2">who's out on Dec 31, and is anything uncovered?</span></pre></div>
+          <p class="check"><b>Check:</b> Priya (Jordan covers Northwind onboarding), Samuel (Hannah covers Tailspin escalations) and Aisha are out. Nobody is covering Aisha's Wingtip support queue, and Dec 31 hits three people out.</p>
+          <p>Anyone on the team can ask, and they all get the same answer.</p>
+        </div>
+        <figure class="clip" data-clip="05-new-years-eve-gap" data-title="New Year's Eve"></figure>
+      </div>
+    </article>
+
+    <article class="step" data-step="p1-6">
+      <div class="step-head"><span class="num">6</span><h3>Get a summary by email</h3><label class="done"><input type="checkbox"> Done</label></div>
+      <div class="step-body">
+        <div class="step-text">
+          <div class="copy prompt"><div class="copy-h"><span>Post in the channel</span><button class="cbtn" type="button" data-copy-from="p1-q3">Copy</button></div>
+<pre><span class="mention" aria-hidden="true">@Coverage Desk</span> <span id="p1-q3">email me a holiday coverage summary.</span></pre></div>
+          <p class="check"><b>Check:</b> an email in Outlook <b>from Coverage Desk</b>, sent from its own mailbox. It lists the busy days, the Wingtip gap and the full schedule, including your Dec 28&ndash;29 from step 4, because it remembered.</p>
+          <p>Want the whole team to get it? Name them in your message.</p>
+        </div>
+        <figure class="clip" data-clip="06-email-as-itself" data-title="It emails, as itself"></figure>
+      </div>
+    </article>
+
+    <article class="step" data-step="p1-7">
+      <div class="step-head"><span class="num">7</span><h3>Meet it on its People card</h3><label class="done"><input type="checkbox"> Done</label></div>
+      <div class="step-body">
+        <div class="step-text">
+          <p>Select its name in Teams to open its People card: an AI agent with its own email address, and you as its manager.</p>
+          <p>At the bottom is this notice:</p>
+          <p class="heads">"Any files or chats you share can be summarized and included in the agent's responses to any user, even users without permissions to the files or chats and regardless of sensitivity label."</p>
+          <p>It keeps one shared memory for everyone it works with. So give it <b>team information, not private files</b>.</p>
+        </div>
+        <figure class="clip" data-clip="07-who-it-is" data-title="Who it is"></figure>
+      </div>
+    </article>
+  </section>
+
+  <!-- PART 2 -->
+  <section class="block" id="part-2" aria-labelledby="p2-title">
+    <div class="part-head">
+      <div>
+        <p class="kicker">Part 2 &middot; App</p>
+        <h2 id="p2-title">Holiday Coverage Board, an app from one prompt</h2>
+        <p class="sub">The team lead wants all of this on one screen. Build it in Copilot Studio, connected to a SharePoint list.</p>
+      </div>
+      <span class="part-progress" data-part-progress="p2">0 of 7 done</span>
+    </div>
+
+    <article class="step" data-step="p2-1">
+      <div class="step-head"><span class="num">1</span><h3>Create the SharePoint list</h3><label class="done"><input type="checkbox"> Done</label></div>
+      <div class="step-body">
+        <div class="step-text">
+          <p>On your team's SharePoint site, select <b>New &gt; List &gt; From CSV</b> and upload <a href="downloads/team-time-off.csv" download>team-time-off.csv</a>. Name the list:</p>
+          <div class="kv"><span class="k">List name</span><code>Team Time Off</code><button class="cbtn" type="button" data-copy="Team Time Off">Copy</button></div>
+          <p>Before you create it, check the column types match the table here.</p>
+          <p class="tip">Diego is out Dec 28&ndash;29 in this file. Swap in your own name if you like. The clips show mine there.</p>
+        </div>
+        <div class="side-panel">
+          <h4>Columns</h4>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th scope="col">Column</th><th scope="col">Type</th></tr></thead>
+            <tbody>
+              <tr><td>Person</td><td>Text</td></tr>
+              <tr><td>Role</td><td>Text</td></tr>
+              <tr><td>Start date</td><td>Date</td></tr>
+              <tr><td>End date</td><td>Date</td></tr>
+              <tr><td>Covered by</td><td>Text</td></tr>
+              <tr><td>Responsibility</td><td>Text</td></tr>
+              <tr><td>Status</td><td>Choice: Covered, Needs cover</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="step" data-step="p2-2">
+      <div class="step-head"><span class="num">2</span><h3>Build it from a prompt</h3><label class="done"><input type="checkbox"> Done</label></div>
+      <div class="step-body">
+        <div class="step-text">
+          <p>In Copilot Studio, go to <b>Home</b> and select <b>App</b>. Paste this and send it.</p>
+          <div class="copy prompt"><div class="copy-h"><span>Build prompt</span><button class="cbtn" type="button" data-copy-from="p2-build">Copy</button></div>
+<pre id="p2-build">Create an app called "Holiday Coverage Board" for our Customer Success team lead. Connect it to the SharePoint list "Team Time Off" on our Customer Success site.
+Include:
+- KPI tiles at the top: people out over the break, busiest day, and responsibilities that need cover.
+- A calendar grid with one column for each weekday from Mon Dec 21 to Fri Jan 1, showing the names of everyone out that day.
+- Below it, a table with Person, Start date, End date, Covered by, Responsibility and Status, with a filter by person and a "Needs cover" toggle.
+- Selecting a row opens a side panel where I can set who covers it.
+Use a clean, light layout with large, readable text.</pre></div>
+          <p>If it asks a question, one line is enough:</p>
+          <div class="kv p"><span class="k">Dates</span><code>Weekdays only, Dec 21 to Jan 1.</code><button class="cbtn" type="button" data-copy="Weekdays only, Dec 21 to Jan 1.">Copy</button></div>
+          <div class="kv p"><span class="k">Access</span><code>Everyone on the team can view it. The team lead edits coverage.</code><button class="cbtn" type="button" data-copy="Everyone on the team can view it. The team lead edits coverage.">Copy</button></div>
+          <p class="check"><b>Check:</b> 8 people out, busiest days Thu Dec 24 and Thu Dec 31, and 1 responsibility that needs cover. The build took about 9 minutes for us, and the clip skips the wait.</p>
+        </div>
+        <figure class="clip" data-clip="08-build-the-app" data-title="Build it from a prompt"></figure>
+      </div>
+    </article>
+
+    <article class="step" data-step="p2-3">
+      <div class="step-head"><span class="num">3</span><h3>Fix the gap</h3><label class="done"><input type="checkbox"> Done</label></div>
+      <div class="step-body">
+        <div class="step-text">
+          <p>In the preview, turn on <b>Needs cover</b> and open Aisha's entry. The side panel suggests teammates who aren't out that day. Pick one (we picked Mei) and save.</p>
+          <p class="check"><b>Check:</b> the tile drops to 0, "Everything is covered", and the change is saved to the SharePoint list.</p>
+          <p>Same gap Coverage Desk flagged in Part 1, fixed in two clicks.</p>
+        </div>
+        <figure class="clip" data-clip="09-tour-the-board" data-title="Tour the board, fix the gap"></figure>
+      </div>
+    </article>
+
+    <article class="step" data-step="p2-4">
+      <div class="step-head"><span class="num">4</span><h3>Make one small change</h3><label class="done"><input type="checkbox"> Done</label></div>
+      <div class="step-body">
+        <div class="step-text">
+          <p>Make the crowded days jump out. Ask for it in the chat.</p>
+          <div class="copy prompt"><div class="copy-h"><span>Change</span><button class="cbtn" type="button" data-copy-from="p2-red">Copy</button></div>
+<pre id="p2-red">Highlight any day in the calendar in red when three or more people are out.</pre></div>
+          <p class="check"><b>Check:</b> Dec 24 (Alex, Jordan, Hannah) and Dec 31 (Priya, Samuel, Aisha) turn red. Every other day has two or fewer people out.</p>
+        </div>
+        <figure class="clip" data-clip="10-one-small-change" data-title="One small change"></figure>
+      </div>
+    </article>
+
+    <article class="step" data-step="p2-5">
+      <div class="step-head"><span class="num">5</span><h3>Make it yours</h3><label class="done"><input type="checkbox"> Done</label></div>
+      <div class="step-body">
+        <div class="step-text">
+          <p>Ask for one change at a time. In the webinar I did these first two live, on top of the board you just built.</p>
+          <div class="kv p"><span class="k">Festive</span><code>Make it festive for the holidays, with warm reds and greens. Keep the text large and readable.</code><button class="cbtn" type="button" data-copy="Make it festive for the holidays, with warm reds and greens. Keep the text large and readable.">Copy</button></div>
+          <div class="kv p"><span class="k">Modes</span><code>Add light, dark and high contrast modes, with a toggle in the header.</code><button class="cbtn" type="button" data-copy="Add light, dark and high contrast modes, with a toggle in the header.">Copy</button></div>
+          <div class="kv p"><span class="k">Snow</span><code>Add falling snowflakes to make it fun.</code><button class="cbtn" type="button" data-copy="Add falling snowflakes to make it fun.">Copy</button></div>
+          <div class="kv p"><span class="k">Gaps</span><code>Add a "Coverage gaps" banner at the top listing responsibilities with no one covering them.</code><button class="cbtn" type="button" data-copy='Add a "Coverage gaps" banner at the top listing responsibilities with no one covering them.'>Copy</button></div>
+          <div class="kv p"><span class="k">Phone</span><code>Make the calendar grid readable on a phone.</code><button class="cbtn" type="button" data-copy="Make the calendar grid readable on a phone.">Copy</button></div>
+          <p class="tip">While a change builds, open the app-name menu and look at <b>Data</b> and <b>Connections</b>. That's the SharePoint list behind the app, so there's no mystery data.</p>
+          <p class="tip">Running this live? A style change can take a minute or more. Keep a second tab with the finished version open, just in case.</p>
+        </div>
+        <div class="side-panel snow-demo">
+          <span class="big" aria-hidden="true">&#10052;&#65039;</span>
+          <h4>This page has snowflakes too</h4>
+          <p>Same idea, one button.</p>
+          <button class="btn" type="button" id="letItSnow">Let it snow</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="step" data-step="p2-6">
+      <div class="step-head"><span class="num">6</span><h3>Publish and share</h3><label class="done"><input type="checkbox"> Done</label></div>
+      <div class="step-body">
+        <div class="step-text">
+          <p>Select <b>Publish</b>, review any validation messages, and confirm. The app gets its own link. Then select <b>Share</b> and add your team, as people or a group.</p>
+          <p class="heads"><b>Share the list too.</b> People you share the app with still need access to the SharePoint list. Sharing the app doesn't open up data they couldn't already see.</p>
+          <p>Publishing took a couple of minutes for us, and the clip skips the wait.</p>
+        </div>
+        <figure class="clip" data-clip="11-publish-and-share" data-title="Publish and share"></figure>
+      </div>
+    </article>
+
+    <article class="step" data-step="p2-7">
+      <div class="step-head"><span class="num">7</span><h3>See it the way IT does</h3><label class="done"><input type="checkbox"> Done</label></div>
+      <div class="step-body">
+        <div class="step-text">
+          <p>In the Microsoft&nbsp;365 admin center, go to <b>Apps &gt; All apps</b>. The Holiday Coverage Board is listed with its owner, status, location and environment group.</p>
+          <p>Open it for <b>Details</b>, <b>Usage</b>, <b>Monitor</b> and <b>Connectors</b>. Under Monitor you can set alert rules, for example when sessions pass a number you pick.</p>
+          <p class="tip">It took a few minutes to show up for us after publishing. Other apps in this clip are blurred.</p>
+        </div>
+        <figure class="clip" data-clip="12-admin-sees-it" data-title="IT can see it"></figure>
+      </div>
+    </article>
+  </section>
+
+  <section class="block" id="four-ways" aria-labelledby="doors-title">
+    <p class="kicker">Not a Copilot Studio person?</p>
+    <h2 id="doors-title">Four ways to build an app like this</h2>
+    <p class="sub">Start where you already work. Each path builds the same kind of managed app, on Microsoft Copilot Managed Runtime, with the same security and admin controls. Part 2 uses Copilot Studio.</p>
+    <div class="doors">
+      <div class="door">
+        <h3>App skill in Cowork</h3><p class="sub2">In the flow of work</p>
+        <dl><dt>WHO</dt><dd>Information workers in Copilot chat</dd><dt>HOW</dt><dd>Ask the <code>/app</code> skill in chat, using your files and meetings</dd><dt>BEST FOR</dt><dd>Quick apps for you and your team</dd></dl>
+        <a href="https://learn.microsoft.com/en-us/copilot/cowork/use-cowork#build-apps-with-the-app-skill" target="_blank" rel="noopener">Build apps with Cowork &rarr;</a>
+      </div>
+      <div class="door">
+        <h3>Copilot Code</h3><p class="sub2">Prompt-first, in Copilot</p>
+        <dl><dt>WHO</dt><dd>Makers who aren't pro developers</dd><dt>HOW</dt><dd>Chat with a coding agent in the Code tab, see the code, connect data and publish</dd><dt>BEST FOR</dt><dd>Prompt-first apps in Copilot</dd></dl>
+        <a href="https://learn.microsoft.com/en-us/copilot/code/use-code#build-and-publish-apps-to-copilot-managed-runtime" target="_blank" rel="noopener">Build with Copilot Code &rarr;</a>
+      </div>
+      <div class="door here">
+        <span class="here-tag">This demo</span>
+        <h3>Copilot Studio apps</h3><p class="sub2">Dedicated authoring</p>
+        <dl><dt>WHO</dt><dd>Makers building agents and workflows</dd><dt>HOW</dt><dd>A dedicated builder: plan, refine and connect real data</dd><dt>BEST FOR</dt><dd>Process apps with agents and workflows</dd></dl>
+        <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/apps-experience/create-app" target="_blank" rel="noopener">Create an app in Copilot Studio &rarr;</a>
+      </div>
+      <div class="door">
+        <h3>CLI and your tools</h3><p class="sub2">Pro-code</p>
+        <dl><dt>WHO</dt><dd>Professional developers and dev teams</dd><dt>HOW</dt><dd>The CLI and SDK, with VS Code, GitHub Copilot or Claude Code</dd><dt>BEST FOR</dt><dd>Custom apps in your own GitHub repo</dd></dl>
+        <a href="https://learn.microsoft.com/en-us/copilot/managed-runtime/developer/apps/quickstart-managed-apps-cli" target="_blank" rel="noopener">Create an app with the CLI &rarr;</a>
+      </div>
+    </div>
+    <p class="note">Already use Power Apps? Canvas and model-driven apps aren't going anywhere. They're still the right choice for structured apps that need precise design and detailed maker control.</p>
+  </section>
+
+  <section class="block" id="good-to-know" aria-labelledby="gtk-title">
+    <p class="kicker">Good to know</p>
+    <h2 id="gtk-title">Before you roll it out</h2>
+    <p class="sub">From the docs, and from building this one.</p>
+    <div class="gtk">
+      <div class="card"><h3>It has one shared memory</h3><p>An agent with an account keeps one memory across everyone it works with. What one person tells it can show up in answers to others. Share only what you'd share with the team.</p><a class="src" href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-agent-account#memory" target="_blank" rel="noopener">Memory, on Microsoft Learn</a></div>
+      <div class="card"><h3>It can't open protected files</h3><p>Agents with an account can't read documents with protecting sensitivity labels. Test with non-sensitive samples, like this kit.</p><a class="src" href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-agent-account#protected-documents" target="_blank" rel="noopener">Protected documents</a></div>
+      <div class="card"><h3>Plan its identity first</h3><p>The email address uses your alias as a fixed prefix, the agent reports to you, and you can't change the address after you publish.</p><a class="src" href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-agent-account#create-an-agent-with-an-account" target="_blank" rel="noopener">Create an agent with an account</a></div>
+      <div class="card"><h3>It works inside your tenant</h3><p>The agent doesn't respond to anyone outside your tenant, so keep guests out of its conversations.</p><a class="src" href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-agent-account#current-limitations" target="_blank" rel="noopener">Current limitations</a></div>
+      <div class="card"><h3>No Agent account button?</h3><p>Check that you're in Copilot Studio Preview and your early release environment. Then ask your admin to turn on agent accounts and include you.</p><a class="src" href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-agent-account#turn-on-agent-accounts" target="_blank" rel="noopener">Turn on agent accounts</a></div>
+      <div class="card"><h3>Apps use each person's access</h3><p>The app reads and writes data as the person using it. Give your team access to the SharePoint list as well as the app.</p><a class="src" href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/apps-experience/publish-share-app#data-access-and-consent" target="_blank" rel="noopener">Data access and consent</a></div>
+      <div class="card"><h3>It uses Copilot Credits</h3><p>Building, testing and using the agent and the app can consume Copilot Credits. The agent's account also takes one Frontier for AI Teammates license, which is separate.</p><a class="src" href="https://learn.microsoft.com/en-us/microsoft-365/copilot/usage-based-billing-overview-copilot-credits" target="_blank" rel="noopener">Usage-based billing</a></div>
+      <div class="card"><h3>Publishing failed?</h3><p>If no Frontier for AI Teammates license is free when you publish, publishing fails. Ask your admin to free one up from another agent, then publish again.</p><a class="src" href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-agent-account#publish-to-activate-the-account" target="_blank" rel="noopener">Publish to activate the account</a></div>
+      <div class="card"><h3>What worked for us in Teams</h3><p>We @mentioned it in a team channel, and it replied in the thread in under a minute. Pick it from the @ list so the mention is real.</p></div>
+      <div class="card"><h3>Screens may change</h3><p>Agent accounts are a Frontier preview, and building apps in Copilot Studio was labelled preview when we recorded this in December 2026.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="learn" aria-labelledby="learn-title">
+    <p class="kicker">Learn more</p>
+    <h2 id="learn-title">Docs worth bookmarking</h2>
+    <ul class="links">
+      <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-agent-account" target="_blank" rel="noopener">Give your agent an account</a><span>Copilot Studio, Frontier preview</span></li>
+      <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/faq-agent-accounts" target="_blank" rel="noopener">FAQ for agent accounts</a><span>How shared memory works</span></li>
+      <li><a href="https://learn.microsoft.com/en-us/microsoft-365/admin/manage/get-started-frontier" target="_blank" rel="noopener">Get started with the Frontier program</a><span>How a tenant enrolls</span></li>
+      <li><a href="https://learn.microsoft.com/en-us/microsoft-agent-365/overview" target="_blank" rel="noopener">Microsoft Agent 365</a><span>How agent accounts are provisioned and governed</span></li>
+      <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/apps-experience/apps-overview" target="_blank" rel="noopener">Apps overview</a><span>Build apps in Copilot Studio</span></li>
+      <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/apps-experience/create-app" target="_blank" rel="noopener">Create an app</a><span>From a description to a working preview</span></li>
+      <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/apps-experience/data-and-connections" target="_blank" rel="noopener">Data in your app</a><span>Sample data, SharePoint lists and connections</span></li>
+      <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/apps-experience/publish-share-app" target="_blank" rel="noopener">Publish and share an app</a><span>Sharing, data access and consent</span></li>
+      <li><a href="https://learn.microsoft.com/en-us/copilot/managed-runtime/admin/apps/inventory" target="_blank" rel="noopener">View and oversee apps</a><span>All apps in the Microsoft 365 admin center</span></li>
+      <li><a href="https://learn.microsoft.com/en-us/copilot/managed-runtime/" target="_blank" rel="noopener">Microsoft Copilot Managed Runtime</a><span>Where apps like this one run</span></li>
+      <li><a href="https://learn.microsoft.com/en-us/copilot/managed-runtime/developer/apps/quickstart-github-copilot" target="_blank" rel="noopener">Build an app with GitHub Copilot or Claude Code</a><span>The pro-code path</span></li>
+      <li><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/usage-based-billing-overview-copilot-credits" target="_blank" rel="noopener">Copilot Credits and usage-based billing</a><span>What building and running costs</span></li>
+    </ul>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Shared by Sravani Seethi. Built for the AI at Work webinar on December 8, 2026.</p>
+    <p>The people, companies and data in this kit are fictional. The clips were recorded in demo tenants and have no sound. Preview features change, so your screens may look different.</p>
+    <p><a href="https://github.com/SravaniSeethi/coverage-desk" target="_blank" rel="noopener">Source on GitHub</a> &middot; <a href="https://github.com/SravaniSeethi/coverage-desk/issues" target="_blank" rel="noopener">Questions or fixes? Open an issue</a> &middot; MIT License</p>
+  </div>
+</footer>
+
+<div class="dock" role="region" aria-label="Your progress">
+  <span id="dockText">0 of 14 steps done</span>
+  <div class="bar" aria-hidden="true"><div class="fill" id="dockFill"></div></div>
+  <button type="button" id="resetBtn">Reset</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const DATA = [
+    ["Mei Chen", "Customer Success Manager", "2026-12-21", "2026-12-22", "Samuel Okafor", "Contoso quarterly review", "Covered"],
+    ["Alex Rivera", "Senior Customer Success Manager", "2026-12-23", "2026-12-25", "Priya Natarajan", "Fabrikam renewal", "Covered"],
+    ["Jordan Lee", "Support Lead", "2026-12-24", "2026-12-25", "Mei Chen", "Support rotation", "Covered"],
+    ["Hannah Mueller", "Customer Success Manager", "2026-12-24", "2026-12-24", "Diego Santos", "Litware renewal", "Covered"],
+    ["Diego Santos", "Customer Success Manager", "2026-12-28", "2026-12-29", "Hannah Mueller", "Adventure Works onboarding", "Covered"],
+    ["Priya Natarajan", "Senior Customer Success Manager", "2026-12-30", "2027-01-01", "Jordan Lee", "Northwind onboarding", "Covered"],
+    ["Samuel Okafor", "Customer Success Manager", "2026-12-31", "2027-01-01", "Hannah Mueller", "Tailspin escalations", "Covered"],
+    ["Aisha Rahman", "Support Specialist", "2026-12-31", "2026-12-31", "", "Wingtip support queue", "Needs cover"]
+  ];
+  const CLIPS = {
+    "01-meet-coverage-desk": 27.4, "02-give-it-an-account": 52.6, "03-publish": 26.4,
+    "04-tell-it-your-time-off": 34.6, "05-new-years-eve-gap": 30.0, "06-email-as-itself": 34.0,
+    "07-who-it-is": 23.2, "08-build-the-app": 29.4, "09-tour-the-board": 36.7,
+    "10-one-small-change": 21.7, "11-publish-and-share": 33.6, "12-admin-sees-it": 35.6
+  };
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const first = (n) => n.split(" ")[0];
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+  /* Toast */
+  const toastEl = $("#toast");
+  let toastTimer;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+  }
+
+  /* Lights */
+  const bulbs = $("#bulbs");
+  for (let i = 0, n = Math.max(12, Math.min(34, Math.floor(innerWidth / 40))); i < n; i++) bulbs.appendChild(document.createElement("li"));
+
+  /* Theme toggle */
+  const themeBtn = $("#themeBtn");
+  function paintThemeBtn() {
+    const dark = document.documentElement.getAttribute("data-theme") === "dark";
+    $("#themeLabel").textContent = dark ? "Light" : "Dark";
+    themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    $("#themeIcon").setAttribute("d", dark
+      ? "M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"
+      : "M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z");
+  }
+  themeBtn.addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    store.set("cd-theme", next);
+    paintThemeBtn();
+    snow.recolor();
+  });
+  paintThemeBtn();
+
+  /* Snow */
+  const snow = (() => {
+    const c = $("#snow"), ctx = c.getContext("2d");
+    let flakes = [], running = false, raf = 0, color = "#000", burstUntil = 0, dpr = 1;
+    function recolor() {
+      const cs = getComputedStyle(document.documentElement);
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      color = (dark ? cs.getPropertyValue("--cp-text") : cs.getPropertyValue("--cp-link")).trim();
+    }
+    function size() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      c.width = innerWidth * dpr; c.height = innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function make(top) {
+      return { x: Math.random() * innerWidth, y: top ? -10 - Math.random() * innerHeight * 0.3 : Math.random() * innerHeight,
+        r: 1.2 + Math.random() * 2.8, s: 0.35 + Math.random() * 0.9, d: Math.random() * Math.PI * 2, a: 0.25 + Math.random() * 0.45 };
+    }
+    function base() { return Math.round(Math.min(110, Math.max(40, innerWidth / 14))); }
+    function tick() {
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      ctx.fillStyle = color;
+      const now = performance.now();
+      for (const f of flakes) {
+        f.y += f.s; f.d += 0.01; f.x += Math.sin(f.d) * 0.4;
+        if (f.y > innerHeight + 6) {
+          if (now < burstUntil || (running && flakes.length <= base())) Object.assign(f, make(true));
+          else f.dead = true;
+        }
+        ctx.globalAlpha = f.a;
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+      }
+      flakes = flakes.filter((f) => !f.dead);
+      if (now > burstUntil) c.classList.remove("front");
+      if (running || flakes.length) raf = requestAnimationFrame(tick);
+    }
+    function start() {
+      if (running) return;
+      running = true; recolor(); size();
+      if (!flakes.length) for (let i = 0; i < base(); i++) flakes.push(make(false));
+      cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
+    }
+    function stop() { running = false; flakes = []; cancelAnimationFrame(raf); ctx.clearRect(0, 0, innerWidth, innerHeight); c.classList.remove("front"); }
+    function burst() {
+      if (reduceMotion) return;
+      const wasRunning = running;
+      recolor(); size();
+      burstUntil = performance.now() + 4500;
+      c.classList.add("front");
+      for (let i = 0; i < 140; i++) { const f = make(true); f.s += 0.8; f.a = Math.min(0.9, f.a + 0.25); flakes.push(f); }
+      if (!wasRunning) { cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); }
+    }
+    addEventListener("resize", () => { if (running || flakes.length) size(); });
+    return { start, stop, burst, recolor, get on() { return running; } };
+  })();
+
+  const snowBtn = $("#snowBtn");
+  function setSnow(on, save) {
+    if (on) snow.start(); else snow.stop();
+    snowBtn.setAttribute("aria-pressed", String(on));
+    if (save) store.set("cd-snow", on ? "1" : "0");
+  }
+  const savedSnow = store.get("cd-snow");
+  setSnow(savedSnow ? savedSnow === "1" : !reduceMotion, false);
+  snowBtn.addEventListener("click", () => setSnow(!snow.on, true));
+  $("#letItSnow").addEventListener("click", () => {
+    setSnow(true, true);
+    snow.burst();
+    toast("Let it snow.");
+  });
+
+  /* Team calendar */
+  let gapCovered = store.get("cd-gap") === "1";
+  const days = [];
+  for (const iso of ["2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-28","2026-12-29","2026-12-30","2026-12-31","2027-01-01"]) days.push(iso);
+  const fmt = (iso, opts) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", opts);
+  function renderCal() {
+    const cal = $("#cal");
+    cal.textContent = "";
+    [["Dec 21", days.slice(0, 5)], ["Dec 28", days.slice(5)]].forEach(([label, wk]) => {
+      const row = el("div", "week"); row.setAttribute("role", "row");
+      const wl = el("div", "week-label", "Week of"); wl.appendChild(el("b", null, label)); wl.setAttribute("role", "rowheader"); row.appendChild(wl);
+      wk.forEach((iso) => {
+        const out = DATA.filter((r) => r[2] <= iso && r[3] >= iso);
+        const cell = el("div", "day" + (out.length >= 3 ? " busy" : "")); cell.setAttribute("role", "cell");
+        const h = el("div", "day-h");
+        const t = el("div"); t.appendChild(el("span", null, fmt(iso, { weekday: "short" }) + " ")); t.appendChild(el("b", null, fmt(iso, { month: "short", day: "numeric" })));
+        h.appendChild(t);
+        if (out.length >= 3) h.appendChild(el("span", "badge", out.length + " out"));
+        cell.appendChild(h);
+        out.forEach((r) => {
+          const needs = r[6] === "Needs cover";
+          const chip = el("span", "chip" + (needs ? (gapCovered ? " fixed" : " needs") : ""), first(r[0]));
+          chip.appendChild(el("small", null, needs ? (gapCovered ? "Mei covers" : "Needs cover") : first(r[4]) + " covers"));
+          chip.title = r[0] + ": " + r[5] + (needs ? (gapCovered ? ", covered by Mei Chen" : ", needs cover") : ", covered by " + r[4]);
+          cell.appendChild(chip);
+        });
+        if (!out.length) cell.appendChild(el("small", null, "Everyone's in"));
+        row.appendChild(cell);
+      });
+      cal.appendChild(row);
+    });
+  }
+  function renderTable() {
+    const t = $("#dataTable");
+    const head = el("thead"), tr = el("tr");
+    ["Person","Role","Start date","End date","Covered by","Responsibility","Status"].forEach((h) => { const th = el("th", null, h); th.scope = "col"; tr.appendChild(th); });
+    head.appendChild(tr); t.appendChild(head);
+    const body = el("tbody");
+    DATA.forEach((r) => {
+      const row = el("tr");
+      r.forEach((v, i) => {
+        const td = el("td", null, i === 2 || i === 3 ? fmt(v, { weekday: "short", month: "short", day: "numeric" }) : (v || "\u2014"));
+        if (i === 6 && v === "Needs cover") td.className = "needs";
+        row.appendChild(td);
+      });
+      body.appendChild(row);
+    });
+    t.appendChild(body);
+  }
+
+  /* Hero gap */
+  function paintGap() {
+    $("#gapNum").textContent = gapCovered ? "0" : "1";
+    $("#gapText").textContent = gapCovered ? "Everything is covered" : "Status: Needs cover";
+    $("#gapTile").className = "tile " + (gapCovered ? "ok" : "gap");
+    $("#gapRow").className = "gap-row" + (gapCovered ? " ok" : "");
+    $("#gapMsg").innerHTML = gapCovered
+      ? "Mei is covering the <b>Wingtip support queue</b> on Dec 31. Everything is covered."
+      : "Aisha is out Thu Dec 31, and nobody is covering the <b>Wingtip support queue</b>.";
+    $("#coverBtn").textContent = gapCovered ? "Undo" : "Ask Mei to cover";
+    renderCal();
+  }
+  $("#coverBtn").addEventListener("click", () => {
+    gapCovered = !gapCovered;
+    store.set("cd-gap", gapCovered ? "1" : "0");
+    paintGap();
+    if (gapCovered) { snow.burst(); toast("Everything is covered."); }
+  });
+
+  /* Clips */
+  const mmss = (s) => Math.floor(s / 60) + ":" + String(Math.round(s % 60)).padStart(2, "0");
+  let clipNo = 0;
+  $$("figure.clip").forEach((fig) => {
+    clipNo++;
+    const id = fig.dataset.clip, title = fig.dataset.title;
+    const box = el("div", "vid");
+    const v = document.createElement("video");
+    v.controls = true; v.muted = true; v.playsInline = true; v.preload = "none";
+    v.poster = "assets/posters/" + id + ".jpg";
+    v.src = "assets/video/" + id + ".mp4";
+    v.setAttribute("aria-label", "Clip " + clipNo + ": " + title + ", no sound");
+    box.appendChild(v);
+    const cap = el("figcaption");
+    const l = el("span"); l.appendChild(el("b", null, "Clip " + clipNo + " \u00b7 " + title)); cap.appendChild(l);
+    cap.appendChild(el("span", null, mmss(CLIPS[id]) + " \u00b7 no sound"));
+    fig.appendChild(box); fig.appendChild(cap);
+    v.addEventListener("play", () => $$("video").forEach((o) => { if (o !== v) o.pause(); }));
+  });
+
+  /* Demo reel */
+  const SAY = {
+    "01-meet-coverage-desk": "An agent in Copilot Studio with short instructions and the team's time-off table as its knowledge.",
+    "02-give-it-an-account": "Agent account gives it a Microsoft 365 identity: a name, an email address, a job title, and me as its manager.",
+    "03-publish": "Publishing turns the account on. From now on it works as itself, not with my credentials.",
+    "04-tell-it-your-time-off": "I @mention it in a Teams channel like a colleague. It confirms my dates and checks that Hannah isn't out too.",
+    "05-new-years-eve-gap": "Three people are out on Dec 31, and nobody is covering the Wingtip support queue. It catches both.",
+    "06-email-as-itself": "The summary arrives from Coverage Desk's own mailbox, and includes the time off I told it about earlier.",
+    "07-who-it-is": "Its People card: an AI agent with its own email, me as its manager, and a notice about shared memory.",
+    "08-build-the-app": "In Copilot Studio I select App and describe the board. It plans, connects to the SharePoint list and writes the code.",
+    "09-tour-the-board": "Tiles, a calendar of who's out and a table. I give the Wingtip queue to Mei and it saves to SharePoint.",
+    "10-one-small-change": "One sentence: highlight crowded days in red. Dec 24 and Dec 31 light up.",
+    "11-publish-and-share": "Publish, get a link, share with the team. People still need access to the list itself.",
+    "12-admin-sees-it": "In the Microsoft 365 admin center, IT sees the owner, status, connectors and usage, and can set alerts."
+  };
+  const reel = $$("figure.clip").map((fig, i) => {
+    const art = fig.closest("article.step");
+    art.id = "step-" + art.dataset.step;
+    return { id: fig.dataset.clip, title: fig.dataset.title, n: i + 1, part: art.dataset.step.slice(0, 2), anchor: "#" + art.id };
+  });
+  const rv = $("#reelVideo"), rl = $("#reelList"), rAuto = $("#reelAuto");
+  let rIdx = 0;
+  try { rAuto.checked = store.get("cd-reel-auto") !== "0"; } catch (e) {}
+  rAuto.addEventListener("change", () => store.set("cd-reel-auto", rAuto.checked ? "1" : "0"));
+  let lastPart = "";
+  reel.forEach((c, i) => {
+    if (c.part !== lastPart) {
+      lastPart = c.part;
+      rl.appendChild(el("li", "grp", c.part === "p1" ? "Part 1 · Agent" : "Part 2 · App"));
+    }
+    const li = el("li"), b = el("button");
+    b.type = "button";
+    const img = el("img"); img.src = "assets/posters/" + c.id + ".jpg"; img.alt = ""; img.loading = "lazy";
+    const t = el("span", null, c.n + ". " + c.title); t.appendChild(el("small", null, mmss(CLIPS[c.id])));
+    b.appendChild(img); b.appendChild(t);
+    b.addEventListener("click", () => loadReel(i, true));
+    li.appendChild(b); rl.appendChild(li);
+    c.btn = b;
+  });
+  function loadReel(i, play) {
+    rIdx = i;
+    const c = reel[i];
+    rv.poster = "assets/posters/" + c.id + ".jpg";
+    rv.src = "assets/video/" + c.id + ".mp4";
+    rv.setAttribute("aria-label", "Clip " + c.n + ": " + c.title + ", no sound");
+    $("#reelPill").textContent = "Clip " + c.n + " of " + reel.length;
+    $("#reelTitle").textContent = c.title;
+    $("#reelSay").textContent = SAY[c.id] || "";
+    $("#reelJump").href = c.anchor;
+    reel.forEach((o, j) => o.btn.setAttribute("aria-current", String(j === i)));
+    const active = reel[i].btn, list = rl;
+    if (active.offsetTop < list.scrollTop || active.offsetTop + active.offsetHeight > list.scrollTop + list.clientHeight) {
+      list.scrollTo({ top: active.offsetTop - 40, behavior: reduceMotion ? "auto" : "smooth" });
+    }
+    if (play) rv.play().catch(() => {});
+  }
+  rv.addEventListener("play", () => $$("video").forEach((o) => { if (o !== rv) o.pause(); }));
+  rv.addEventListener("ended", () => {
+    if (rAuto.checked && rIdx < reel.length - 1) loadReel(rIdx + 1, true);
+    else if (rIdx === reel.length - 1) toast("That's the whole demo. Now build it yourself.");
+  });
+  loadReel(0, false);
+
+  /* Copy buttons */
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; }
+    catch (e) {
+      const ta = el("textarea"); ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+      let ok = false; try { ok = document.execCommand("copy"); } catch (e2) {}
+      ta.remove(); return ok;
+    }
+  }
+  $$(".cbtn").forEach((b) => {
+    const label = b.closest(".kv") ? b.closest(".kv").querySelector(".k").textContent
+      : (b.closest(".copy-h") ? b.closest(".copy-h").querySelector("span").textContent : "text");
+    b.setAttribute("aria-label", "Copy " + label.toLowerCase());
+    b.addEventListener("click", async () => {
+      const text = b.dataset.copy != null ? b.dataset.copy : document.getElementById(b.dataset.copyFrom).textContent;
+      const ok = await copyText(text);
+      b.textContent = ok ? "Copied" : "Select and copy";
+      b.classList.toggle("copied", ok);
+      toast(ok ? "Copied: " + label : "Couldn't copy. Select the text instead.");
+      setTimeout(() => { b.textContent = "Copy"; b.classList.remove("copied"); }, 1800);
+    });
+  });
+
+  /* Progress */
+  const steps = $$("article.step");
+  let progress = {};
+  try { progress = JSON.parse(store.get("cd-progress") || "{}") || {}; } catch (e) { progress = {}; }
+  function paintProgress(celebrate) {
+    let total = 0;
+    const parts = { p1: 0, p2: 0 };
+    steps.forEach((s) => {
+      const id = s.dataset.step, on = !!progress[id];
+      s.classList.toggle("is-done", on);
+      s.querySelector(".done input").checked = on;
+      if (on) { total++; parts[id.slice(0, 2)]++; }
+    });
+    $$("[data-part-progress]").forEach((p) => { p.textContent = parts[p.dataset.partProgress] + " of 7 done"; });
+    $("#dockText").textContent = total + " of " + steps.length + " steps done";
+    $("#dockFill").style.width = (total / steps.length * 100) + "%";
+    if (celebrate && total === steps.length) { snow.burst(); toast("All 14 steps done. Everything is covered. Happy holidays!"); }
+  }
+  steps.forEach((s) => {
+    s.querySelector(".done input").addEventListener("change", (e) => {
+      progress[s.dataset.step] = e.target.checked;
+      store.set("cd-progress", JSON.stringify(progress));
+      paintProgress(e.target.checked);
+    });
+  });
+  $("#resetBtn").addEventListener("click", () => {
+    progress = {}; store.set("cd-progress", "{}");
+    gapCovered = false; store.set("cd-gap", "0");
+    paintProgress(false); paintGap();
+    toast("Progress reset.");
+  });
+
+  renderTable();
+  paintGap();
+  paintProgress(false);
+})();
+</script>
+</body>
+</html>

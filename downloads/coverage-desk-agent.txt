@@ -5,6 +5,8 @@ Part 1 of the Coverage Desk kit. Walkthrough with clips: https://sravaniseethi.g
 Where: Copilot Studio Preview (https://copilotstudio.preview.microsoft.com), in an early release environment
 Knowledge file: team-time-off.xlsx (in this folder)
 
+The prompts are written for the sample Customer Success team. Lines starting with ">> Using your own team?" say what to change for yours.
+
 Before you start (Part 1 needs a Frontier preview):
 - Tenant enrolled in the Frontier program (with the Microsoft Agent 365 Terms of Service accepted), and a Microsoft 365 Frontier for AI Teammates license free (the agent uses one when you publish)
 - Maker license: Microsoft 365 E5 with the Agent 365 add-on, or Microsoft 365 E7
@@ -45,6 +47,8 @@ Always:
 - Answer from the Team Time Off table plus whatever the person tells you in their message, and remember time off people tell you so you can include it later. Don't mention which messages you can or can't read.
 - Keep replies short enough to read on a phone.
 
+>> Using your own team? Change "Customer Success" to your team's name and "Dec 21 and Jan 1" to your dates. If your table or list has another name, change "Team Time Off" too.
+
 
 3. KNOWLEDGE
 ------------
@@ -59,6 +63,7 @@ Email:      coveragedesk   (your alias is the fixed prefix, and you can't change
 Job title:  Holiday coverage coordinator
 
 Add the account before you publish for the first time. The agent reports to you.
+>> Using your own team? Give it a name and job title that fit your team, such as "Support Coverage Desk".
 
 
 5. PUBLISH
@@ -70,6 +75,7 @@ Select Publish. The account goes live when publishing succeeds.
 ----------------
 Add Coverage Desk as a member of a team (I used a private team "Customer Success" with a channel "Holiday coverage").
 In each message, type @ and pick Coverage Desk first, then paste the rest.
+>> Using your own team? In (a), use your own dates, a teammate's name and one of your responsibilities. In (b), ask about a date when several of your people are out. (c) works as is. The names in each Check come from the sample data.
 
 a) Tell it your time off
    @Coverage Desk I'm out Mon Dec 28 and Tue Dec 29. Hannah is covering Adventure Works onboarding.

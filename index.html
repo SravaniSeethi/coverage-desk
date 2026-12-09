@@ -267,6 +267,10 @@ td.needs { color: var(--cp-accent); font-weight: 600; }
 .heads::before { content: "!"; color: var(--cp-text); font-weight: 800; left: 18px; }
 .tip { background: var(--cp-surface-soft); border: 1px solid var(--cp-border); }
 .tip::before { content: "\2744"; color: var(--cp-accent); }
+.adapt { border-radius: 12px; padding: 11px 14px 11px 42px; margin: 0 0 12px; position: relative; font-size: 15px; background: var(--cp-accent-soft); border: 1px dashed color-mix(in srgb, var(--cp-accent) 50%, transparent); }
+.adapt::before { content: "\270E"; position: absolute; left: 14px; top: 10px; font-size: 16px; line-height: 1.4; color: var(--cp-accent); }
+.adapt b:first-child { color: var(--cp-accent); }
+.adapt-all { margin: 16px 0 0; }
 
 figure.clip { margin: 0; }
 .vid { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--cp-border); background: var(--cp-surface-soft); aspect-ratio: 16 / 9; }
@@ -634,6 +638,7 @@ Thanks!</pre></div>
     <p class="kicker">The sample data</p>
     <h2 id="team-title">Meet the Customer Success team</h2>
     <p class="sub">Eight people, ten working days. Two days have three people out, and one responsibility has nobody covering it. Those are the things your agent and app should catch.</p>
+    <p class="adapt adapt-all"><b>Using your own team?</b> The prompts are written for this sample team. Wherever a prompt names the team, a date, a person or the list, a note like this one says what to change.</p>
     <div class="card">
       <div class="view-switch" id="viewSwitch" role="group" aria-label="Choose a view" hidden>
         <button type="button" data-view="tl" aria-pressed="true">Timeline</button>
@@ -708,6 +713,7 @@ Always:
 - Answer from the Team Time Off table plus whatever the person tells you in their message, and remember time off people tell you so you can include it later. Don't mention which messages you can or can't read.
 - Keep replies short enough to read on a phone.</pre></div>
           <p>Under <b>Knowledge</b>, upload <a href="downloads/team-time-off.xlsx" download>team-time-off.xlsx</a>. I also turned off web search, so answers come only from the team's data.</p>
+          <p class="adapt"><b>Using your own team?</b> In the instructions, change <b>Customer Success</b> to your team's name and <b>Dec 21 and Jan 1</b> to your dates. If your table or list has another name, change <b>Team Time Off</b> too.</p>
           <p class="tip">Your team tracks time off somewhere else? Point the agent at that instead, such as a SharePoint list.</p>
         </div>
         <figure class="clip" data-clip="01-meet-coverage-desk" data-title="Meet Coverage Desk"></figure>
@@ -726,6 +732,7 @@ Always:
           <div class="kv"><span class="k">Name</span><code>Coverage Desk</code><button class="cbtn" type="button" data-copy="Coverage Desk">Copy</button></div>
           <div class="kv"><span class="k">Email</span><code>coveragedesk</code><button class="cbtn" type="button" data-copy="coveragedesk">Copy</button></div>
           <div class="kv"><span class="k">Job title</span><code>Holiday coverage coordinator</code><button class="cbtn" type="button" data-copy="Holiday coverage coordinator">Copy</button></div>
+          <p class="adapt"><b>Using your own team?</b> Give it a name and job title that fit your team, such as "Support Coverage Desk".</p>
           <p class="heads"><b>Pick the email now.</b> Your alias is its fixed prefix, the agent reports to you, and you can't change the address after you publish. Add the account before you publish for the first time.</p>
         </div>
         <figure class="clip" data-clip="02-give-it-an-account" data-title="Give it an account"></figure>
@@ -751,6 +758,7 @@ Always:
           <div class="copy prompt"><div class="copy-h"><span>Post in the channel</span><button class="cbtn" type="button" data-copy-from="p1-q1">Copy</button></div>
 <pre><span class="mention" aria-hidden="true">@Coverage Desk</span> <span id="p1-q1">I'm out Mon Dec 28 and Tue Dec 29. Hannah is covering Adventure Works onboarding.</span></pre></div>
           <p class="tip">Type <b>@</b> and pick Coverage Desk so it's a real mention, then paste the rest. The Copy button leaves the mention out for that reason.</p>
+          <p class="adapt"><b>Using your own team?</b> Use your own dates, a teammate's name and one of your responsibilities, and post in your own team's channel.</p>
           <p class="check"><b>Check:</b> it replies in the thread, tagged AI agent, confirming your dates and who's covering. It also checks that Hannah isn't out herself.</p>
         </div>
         <figure class="clip" data-clip="04-tell-it-your-time-off" data-title="Tell it your time off"></figure>
@@ -766,6 +774,7 @@ Always:
 <pre><span class="mention" aria-hidden="true">@Coverage Desk</span> <span id="p1-q2">who's out on Dec 31, and is anything uncovered?</span></pre></div>
           <p class="check"><b>Check:</b> Priya (Jordan covers Northwind onboarding), Samuel (Hannah covers Tailspin escalations) and Aisha are out. Nobody is covering Aisha's Wingtip support queue, and Dec 31 hits three people out.</p>
           <p>Anyone on the team can ask, and they all get the same answer.</p>
+          <p class="adapt"><b>Using your own team?</b> Ask about a date when several of your people are out. The names in the check come from the sample data.</p>
         </div>
         <figure class="clip" data-clip="05-new-years-eve-gap" data-title="New Year's Eve"></figure>
       </div>
@@ -779,6 +788,7 @@ Always:
 <pre><span class="mention" aria-hidden="true">@Coverage Desk</span> <span id="p1-q3">email me a holiday coverage summary.</span></pre></div>
           <p class="check"><b>Check:</b> an email in Outlook <b>from Coverage Desk</b>, sent from its own mailbox. It lists the busy days, the Wingtip gap and the full schedule, including your Dec 28&ndash;29 from step 4, because it remembered.</p>
           <p>Want the whole team to get it? Name them in your message.</p>
+          <p class="adapt"><b>Using your own team?</b> This prompt works as is. The email lists your people, dates and gaps instead.</p>
         </div>
         <figure class="clip" data-clip="06-email-as-itself" data-title="It emails, as itself"></figure>
       </div>
@@ -817,6 +827,7 @@ Always:
           <div class="kv"><span class="k">List name</span><code>Team Time Off</code><button class="cbtn" type="button" data-copy="Team Time Off">Copy</button></div>
           <p>Before you create it, check the column types match the table here.</p>
           <p class="tip">Diego is out Dec 28&ndash;29 in this file. Swap in your own name if you like. The clips show mine there.</p>
+          <p class="adapt"><b>Using your own team?</b> Use your own list instead, or upload the CSV and replace the rows. Keep the seven columns and their types so the build prompt works.</p>
         </div>
         <div class="side-panel">
           <h4>Columns</h4>
@@ -849,10 +860,11 @@ Include:
 - Below it, a table with Person, Start date, End date, Covered by, Responsibility and Status, with a filter by person and a "Needs cover" toggle.
 - Selecting a row opens a side panel where I can set who covers it.
 Use a clean, light layout with large, readable text.</pre></div>
+          <p class="adapt"><b>Using your own team?</b> In the build prompt, change <b>Customer Success</b> (twice) to your team and site, <b>Team Time Off</b> to your list's name, and <b>Mon Dec 21 to Fri Jan 1</b> to your dates. Change the dates in the answer below too.</p>
           <p>If it asks a question, one line is enough:</p>
           <div class="kv p"><span class="k">Dates</span><code>Weekdays only, Dec 21 to Jan 1.</code><button class="cbtn" type="button" data-copy="Weekdays only, Dec 21 to Jan 1.">Copy</button></div>
           <div class="kv p"><span class="k">Access</span><code>Everyone on the team can view it. The team lead edits coverage.</code><button class="cbtn" type="button" data-copy="Everyone on the team can view it. The team lead edits coverage.">Copy</button></div>
-          <p class="check"><b>Check:</b> 8 people out, busiest days Thu Dec 24 and Thu Dec 31, and 1 responsibility that needs cover. The build took about 9 minutes for me, and the clip skips the wait.</p>
+          <p class="check"><b>Check:</b> 8 people out, busiest days Thu Dec 24 and Thu Dec 31, and 1 responsibility that needs cover (with the sample data). The build took about 9 minutes for me, and the clip skips the wait.</p>
         </div>
         <figure class="clip" data-clip="08-build-the-app" data-title="Build it from a prompt"></figure>
       </div>

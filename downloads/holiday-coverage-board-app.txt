@@ -5,6 +5,8 @@ Part 2 of the Coverage Desk kit. Walkthrough with clips: https://sravaniseethi.g
 Where: Copilot Studio > Home > App
 Data:  a SharePoint list called "Team Time Off" (create it from team-time-off.csv in this folder)
 
+The prompts are written for the sample Customer Success team. Lines starting with ">> Using your own team?" say what to change for yours.
+
 
 1. CREATE THE SHAREPOINT LIST
 -----------------------------
@@ -20,6 +22,7 @@ Check the column types before you create it:
   Status          Choice: Covered, Needs cover
 
 Diego is out Dec 28-29 in this file. Swap in your own name if you like (the clips show mine there).
+>> Using your own team? Use your own list instead, or upload the CSV and replace the rows. Keep the seven columns and their types so the build prompt works.
 
 
 2. BUILD PROMPT (paste, then send)
@@ -32,11 +35,13 @@ Include:
 - Selecting a row opens a side panel where I can set who covers it.
 Use a clean, light layout with large, readable text.
 
+>> Using your own team? Change "Customer Success" (twice) to your team and site, "Team Time Off" to your list's name, and "Mon Dec 21 to Fri Jan 1" to your dates. Change the dates in the follow-up answer below too.
+
 If it asks follow-up questions, answer in one line:
 - Weekdays only, Dec 21 to Jan 1.
 - Everyone on the team can view it. The team lead edits coverage.
 
-Check: tiles show 8 people out, busiest days Thu Dec 24 and Thu Dec 31, and 1 responsibility that needs cover.
+Check (with the sample data): tiles show 8 people out, busiest days Thu Dec 24 and Thu Dec 31, and 1 responsibility that needs cover.
 The build took about 9 minutes for me.
 
 

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coverage Desk: build a holiday coverage agent and app</title>
 <meta name="description" content="Build Coverage Desk, a Copilot Studio agent with its own Microsoft 365 account, and a Holiday Coverage Board app from one prompt. Prompts to copy, sample data and a short clip of every step.">
-<meta name="theme-color" content="#0b6e5b">
+<meta name="theme-color" content="#4f46e5">
 <link rel="canonical" href="https://sravaniseethi.github.io/coverage-desk/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sravaniseethi.github.io/coverage-desk/">
@@ -29,55 +29,57 @@ try { if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.docu
 <style>
 :root {
   color-scheme: light;
-  --cp-bg: #f6f8fa;
-  --cp-bg-elevated: #fbfcfd;
+  --cp-bg: #f7f8fc;
+  --cp-bg-elevated: #fbfbfe;
   --cp-surface: #ffffff;
-  --cp-surface-soft: #f1f4f7;
-  --cp-border: #e1e6ec;
-  --cp-border-strong: #9aa6b4;
-  --cp-text: #14202e;
-  --cp-text-muted: #4a5868;
-  --cp-text-soft: #5f6c7b;
-  --cp-accent: #0b6e5b;
-  --cp-accent-hover: #095a4b;
-  --cp-accent-soft: rgba(11, 110, 91, 0.08);
+  --cp-surface-soft: #f1f2f9;
+  --cp-border: #e3e5f0;
+  --cp-border-strong: #9ea4bf;
+  --cp-text: #151a30;
+  --cp-text-muted: #4a5170;
+  --cp-text-soft: #5f6683;
+  --cp-accent: #4f46e5;
+  --cp-accent-hover: #4338ca;
+  --cp-accent-soft: rgba(79, 70, 229, 0.07);
   --cp-accent-fg: #ffffff;
-  --cp-success: #1a7f37;
-  --cp-danger: #c4302b;
-  --cp-warning: #b7791f;
-  --cp-link: #1f5fbf;
-  --cp-shadow: 0 1px 2px rgba(20, 32, 46, 0.06), 0 12px 32px rgba(20, 32, 46, 0.08);
+  --cp-success: #16834a;
+  --cp-danger: #c42b4e;
+  --cp-warning: #b45f06;
+  --cp-link: #2e55d6;
+  --cp-shadow: 0 1px 2px rgba(21, 26, 48, 0.05), 0 14px 36px rgba(49, 46, 129, 0.09);
   --cp-overlay: rgba(255, 255, 255, 0.8);
   --cp-panel: rgba(255, 255, 255, 0.86);
-  --cp-panel-strong: rgba(255, 255, 255, 0.94);
+  --cp-panel-strong: rgba(255, 255, 255, 0.92);
   --cp-sheen: rgba(255, 255, 255, 0.55);
-  --cp-highlight: rgba(11, 110, 91, 0.16);
+  --cp-highlight: rgba(79, 70, 229, 0.16);
+  --cp-grad: linear-gradient(100deg, #2f6fe4 0%, #6d4ae0 52%, #d6407a 100%);
 }
 html[data-theme="dark"] {
   color-scheme: dark;
-  --cp-bg: #0d1117;
-  --cp-bg-elevated: #121821;
-  --cp-surface: #161d27;
-  --cp-surface-soft: #1c2430;
-  --cp-border: #29323f;
-  --cp-border-strong: #4b5768;
-  --cp-text: #e6ebf1;
-  --cp-text-muted: #a5b0bd;
-  --cp-text-soft: #8b97a5;
-  --cp-accent: #3ccfa5;
-  --cp-accent-hover: #5fdcb8;
-  --cp-accent-soft: rgba(60, 207, 165, 0.10);
-  --cp-accent-fg: #06261d;
-  --cp-success: #4ac26b;
-  --cp-danger: #f47067;
-  --cp-warning: #e3b341;
-  --cp-link: #6cb2ff;
-  --cp-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.35);
-  --cp-overlay: rgba(13, 17, 23, 0.88);
-  --cp-panel: rgba(22, 29, 39, 0.72);
-  --cp-panel-strong: rgba(13, 17, 23, 0.92);
+  --cp-bg: #0b0d18;
+  --cp-bg-elevated: #10132a;
+  --cp-surface: #14172c;
+  --cp-surface-soft: #1a1e38;
+  --cp-border: #272c4a;
+  --cp-border-strong: #4b5175;
+  --cp-text: #e9ebf7;
+  --cp-text-muted: #a5abc9;
+  --cp-text-soft: #8b91b0;
+  --cp-accent: #8e8cff;
+  --cp-accent-hover: #a9a7ff;
+  --cp-accent-soft: rgba(142, 140, 255, 0.10);
+  --cp-accent-fg: #0b0d18;
+  --cp-success: #3ec27f;
+  --cp-danger: #ff6b8a;
+  --cp-warning: #f2b84b;
+  --cp-link: #7db2ff;
+  --cp-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 14px 36px rgba(0, 0, 0, 0.4);
+  --cp-overlay: rgba(11, 13, 24, 0.88);
+  --cp-panel: rgba(20, 23, 44, 0.72);
+  --cp-panel-strong: rgba(11, 13, 24, 0.9);
   --cp-sheen: rgba(255, 255, 255, 0.04);
-  --cp-highlight: rgba(60, 207, 165, 0.18);
+  --cp-highlight: rgba(142, 140, 255, 0.2);
+  --cp-grad: linear-gradient(100deg, #6aa8ff 0%, #a98bff 52%, #ff7aa8 100%);
 }
 
 * { box-sizing: border-box; }
@@ -122,7 +124,7 @@ code, pre, kbd { font-family: Consolas, "Courier New", Courier, monospace; }
 @media (max-width: 960px) { .hero { grid-template-columns: 1fr; gap: 32px; } }
 .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--cp-accent); background: var(--cp-accent-soft); border: 1px solid var(--cp-highlight); border-radius: 999px; padding: 4px 12px; }
 h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.08; letter-spacing: -0.02em; margin: 18px 0 16px; font-weight: 700; }
-h1 em { font-style: normal; color: var(--cp-accent); }
+h1 em { font-style: normal; color: var(--cp-accent); background: var(--cp-grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .lead { font-size: 18px; color: var(--cp-text-muted); margin: 0 0 26px; max-width: 58ch; }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
 .btn { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-weight: 600; font-size: 15px; text-decoration: none; cursor: pointer; border-radius: 0.625rem; padding: 11px 18px; border: 1px solid var(--cp-accent); background: var(--cp-accent); color: var(--cp-accent-fg); }
@@ -136,7 +138,7 @@ h1 em { font-style: normal; color: var(--cp-accent); }
 /* Mini board (hero) */
 .board { background: var(--cp-surface); border: 1px solid var(--cp-border); border-radius: 16px; box-shadow: var(--cp-shadow); padding: 20px; }
 .board-head { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--cp-border); margin-bottom: 16px; }
-.app-icon { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: var(--cp-accent); color: var(--cp-accent-fg); font-size: 19px; }
+.app-icon { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: var(--cp-grad); color: #fff; font-size: 19px; }
 .board-head b { display: block; font-size: 16px; }
 .board-head small { color: var(--cp-text-soft); font-size: 13px; }
 .board-label { font-weight: 700; font-size: 15px; margin: 0 0 10px; }
@@ -227,8 +229,8 @@ td.needs { color: var(--cp-accent); font-weight: 600; }
 .step { background: var(--cp-surface); border: 1px solid var(--cp-border); border-radius: 16px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05); padding: 22px; margin-bottom: 16px; }
 .step.is-done { border-color: var(--cp-success); }
 .step-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
-.num { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: var(--cp-accent); color: var(--cp-accent-fg); }
-.step.is-done .num { background: var(--cp-success); }
+.num { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: var(--cp-grad); color: #fff; box-shadow: 0 4px 12px var(--cp-highlight); }
+.step.is-done .num { background: var(--cp-success); box-shadow: none; }
 .step-head h3 { font-size: 20px; margin: 0; flex: 1; }
 .done { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--cp-text-muted); cursor: pointer; border: 1px solid var(--cp-border); border-radius: 999px; padding: 5px 12px 5px 9px; user-select: none; }
 .done:hover { border-color: var(--cp-border-strong); }
@@ -367,7 +369,7 @@ footer p { margin: 0 0 8px; max-width: 80ch; }
 
 /* Scroll progress, back to top, section rail */
 .scrollbar { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; pointer-events: none; }
-.scrollbar i { display: block; height: 100%; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--cp-accent), var(--cp-link)); }
+.scrollbar i { display: block; height: 100%; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: var(--cp-grad); }
 .topnav { position: relative; }
 .topnav a { position: relative; transition: color .2s, background .2s; }
 .topnav a.active { color: var(--cp-text); font-weight: 600; }
@@ -379,7 +381,7 @@ footer p { margin: 0 0 8px; max-width: 80ch; }
 .totop .ring { width: 48px; height: 48px; transform: rotate(-90deg); }
 .totop .ring circle { fill: none; stroke-width: 2.5; }
 .totop .ring .track { stroke: var(--cp-border); }
-.totop .ring .prog { stroke: var(--cp-accent); stroke-linecap: round; }
+.totop .ring .prog { stroke: url(#ringGrad); stroke-linecap: round; }
 .totop:hover .ring .track { stroke: var(--cp-accent); }
 .totop:hover .ring .prog { stroke: var(--cp-accent-fg); }
 .totop .arrow { width: 18px; height: 18px; }
@@ -950,7 +952,6 @@ Use a clean, light layout with large, readable text.</pre></div>
         <a href="https://learn.microsoft.com/en-us/copilot/managed-runtime/developer/apps/quickstart-managed-apps-cli" target="_blank" rel="noopener">Create an app with the CLI &rarr;</a>
       </div>
     </div>
-    <p class="note">Already use Power Apps? Canvas and model-driven apps aren't going anywhere. They're still the right choice for structured apps that need precise design and detailed maker control.</p>
   </section>
 
   <section class="block" id="faq" aria-labelledby="faq-title">
@@ -1022,7 +1023,7 @@ Use a clean, light layout with large, readable text.</pre></div>
   <button type="button" id="resetBtn">Reset</button>
 </div>
 <button class="totop" id="toTop" type="button" aria-label="Back to top">
-  <svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle class="track" cx="24" cy="24" r="22.75"/><circle class="prog" id="topRing" cx="24" cy="24" r="22.75"/></svg>
+  <svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f6fe4"/><stop offset=".55" stop-color="#6d4ae0"/><stop offset="1" stop-color="#d6407a"/></linearGradient></defs><circle class="track" cx="24" cy="24" r="22.75"/><circle class="prog" id="topRing" cx="24" cy="24" r="22.75"/></svg>
   <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
